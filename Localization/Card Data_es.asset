@@ -1,0 +1,655 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Card Data_es
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 24a8448ec54331440b790fe58e034bb3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887910400
+    m_Localized: Abeja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881920
+    m_Localized: Convierten el polen de las flores en dulce miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881921
+    m_Localized: Anguila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881922
+    m_Localized: Viscosa y peligrosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881923
+    m_Localized: Basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881924
+    m_Localized: "V\xE9ndela en el mercado por una moneda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881925
+    m_Localized: Proyecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881926
+    m_Localized: "Proyecto gen\xE9rico para construir todo lo que imagines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881927
+    m_Localized: "Ca\xF1a de pescar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881928
+    m_Localized: "\xDAsala para pescar algo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881929
+    m_Localized: Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881930
+    m_Localized: Ponla en la cocina para hacer una hamburguesa o sobre un proyecto
+      para construir una cocina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881931
+    m_Localized: Carpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881932
+    m_Localized: "Pez com\xFAn, bastante soso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881933
+    m_Localized: "Queser\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881934
+    m_Localized: "El lugar m\xE1gico donde se hace el queso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881935
+    m_Localized: Cocina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881936
+    m_Localized: "Cocina huevo, ma\xEDz o carne para preparar tortilla, palomitas
+      o hamburguesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881937
+    m_Localized: Criadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881938
+    m_Localized: "Junta dos vacas o dos gallinas sanas para conseguir una m\xE1s.
+      Conservas la pareja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881939
+    m_Localized: Engranajes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881940
+    m_Localized: Uno no vale para nada, pero dos...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881941
+    m_Localized: "Esturi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881942
+    m_Localized: "Un pez emblem\xE1tico de la pesca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881943
+    m_Localized: Tierra de cultivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881944
+    m_Localized: "Tierra f\xE9rtil donde plantar semillas y cultivar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881945
+    m_Localized: Flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881946
+    m_Localized: Una bonita flor, regalo de la primavera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881947
+    m_Localized: Gallina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881948
+    m_Localized: "Dale ma\xEDz para obtener huevos o ponla sobre un proyecto para
+      construir un criadero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881949
+    m_Localized: Trigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881950
+    m_Localized: "D\xE1selo a la vaca para obtener leche o ll\xE9valo al molino para
+      hacer harina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881951
+    m_Localized: Huevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881952
+    m_Localized: "Rico y lleno de prote\xEDnas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881953
+    m_Localized: Lago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881954
+    m_Localized: Un lago lleno de peces y otras cosas...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881955
+    m_Localized: Leche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881956
+    m_Localized: Oro blanco, con el que se puede hacer queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881957
+    m_Localized: "Ma\xEDz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881958
+    m_Localized: 'Alimenta a las gallinas o haz palomitas: ambas son buenas opciones'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881959
+    m_Localized: Matadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881960
+    m_Localized: Convierte cada vaca en una carta de carne. Se construye con un proyecto
+      y una vaca.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881961
+    m_Localized: Medicina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881962
+    m_Localized: Cura todo tipo de animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881963
+    m_Localized: Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881964
+    m_Localized: Arrastra una carta para venderla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881965
+    m_Localized: Miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881966
+    m_Localized: Dulce, natural y valiosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881967
+    m_Localized: Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881968
+    m_Localized: El legendario monstruo del lago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881969
+    m_Localized: Palomitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881970
+    m_Localized: Un aperitivo ligero y crujiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881971
+    m_Localized: Panacea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881972
+    m_Localized: Una planta medicinal que lo cura todo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881973
+    m_Localized: Panal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881974
+    m_Localized: Convierte el polen de las flores en miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881975
+    m_Localized: Queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881976
+    m_Localized: Delicioso y muy valioso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881977
+    m_Localized: Ramo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881978
+    m_Localized: Un bonito ramo de flores que alcanza un buen precio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881979
+    m_Localized: Semilla de flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881980
+    m_Localized: Semillas que producen flores al cultivarlas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881981
+    m_Localized: Semilla de trigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881982
+    m_Localized: "Si\xE9mbrala para cultivar trigo o ponla sobre un proyecto para
+      construir un molino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881983
+    m_Localized: "Semilla de ma\xEDz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881984
+    m_Localized: "Semillas que producen ma\xEDz, delicioso para animales y personas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881985
+    m_Localized: Semillera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881986
+    m_Localized: Transforma cultivos en semillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881987
+    m_Localized: Paquete de animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881988
+    m_Localized: Contiene cartas de animales y otras relacionadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881989
+    m_Localized: Paquete de semillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881990
+    m_Localized: Contiene cartas de semillas y otras relacionadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881991
+    m_Localized: "Paquete de producci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881992
+    m_Localized: "Contiene cartas de producci\xF3n y otras relacionadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881993
+    m_Localized: Paquete inicial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881994
+    m_Localized: Contiene algunas cartas para empezar tu aventura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881995
+    m_Localized: Paquete de pesca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881996
+    m_Localized: "Contiene lagos para pescar y viejas ca\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881997
+    m_Localized: Paquete de recursos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881998
+    m_Localized: La naturaleza te da todo lo que necesitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881999
+    m_Localized: Tesoro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882000
+    m_Localized: "No es tan delicioso como un pez, pero vale mucho m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882001
+    m_Localized: Tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882002
+    m_Localized: Una tortilla esponjosa hecha con un huevo fresco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882003
+    m_Localized: Trucha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882004
+    m_Localized: "Pescado com\xFAn, pero no por ello menos delicioso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882005
+    m_Localized: Vaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882006
+    m_Localized: Si la alimentas bien, produce leche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446535790592
+    m_Localized: Sobre de semillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345024
+    m_Localized: Contiene cartas de semillas y cartas relacionadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345025
+    m_Localized: Sobre de granja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345026
+    m_Localized: Contiene cartas de animales y cartas relacionadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345027
+    m_Localized: Sobre de recursos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345028
+    m_Localized: "Contiene cartas de recursos b\xE1sicos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345029
+    m_Localized: Sobre de pesca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345030
+    m_Localized: "Contiene ca\xF1as de pescar y lagos donde pescar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539328
+    m_Localized: Sobre de semillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539329
+    m_Localized: Contiene cartas de semillas y cartas relacionadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539330
+    m_Localized: Sobre de granja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539331
+    m_Localized: Contiene cartas de animales y cartas relacionadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539332
+    m_Localized: Sobre de recursos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539333
+    m_Localized: "Contiene cartas de recursos b\xE1sicos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539334
+    m_Localized: Sobre de pesca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539335
+    m_Localized: "Contiene ca\xF1as de pescar y lagos donde pescar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746570702848
+    m_Localized: "Dale trigo<br><color=#FFCD68>y dar\xE1 leche.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062976
+    m_Localized: "Dale ma\xEDz<br><color=#FFCD68>y dar\xE1 huevos.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062977
+    m_Localized: Sirve para<br><color=#FFCD68>hacer queso.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894383898624
+    m_Localized: Con otra flor<br><color=#FFCD68>forma un ramo.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258752
+    m_Localized: Con una flor<br><color=#FFCD68>produce miel.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258753
+    m_Localized: "Dale flores<br><color=#FFCD68>y dar\xE1 miel.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258754
+    m_Localized: Dulce, natural<br><color=#FFCD68>y valiosa.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258755
+    m_Localized: Dos flores,<br><color=#FFCD68>un buen precio.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005625004032
+    m_Localized: "Usa una ca\xF1a<br><color=#FFCD68>para pescar.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364160
+    m_Localized: "Un pez com\xFAn<br><color=#FFCD68>con bigotes.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364161
+    m_Localized: Resbaladiza<br><color=#FFCD68>y peligrosa.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364162
+    m_Localized: "Vale m\xE1s que<br><color=#FFCD68>un buen pez.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364163
+    m_Localized: El monstruo<br><color=#FFCD68>del lago.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495503499264
+    m_Localized: "Planta aqu\xED<br><color=#FFCD68>tus semillas.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859392
+    m_Localized: "Pl\xE1ntala para<br><color=#FFCD68>cultivar ma\xEDz.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859393
+    m_Localized: Alimenta a<br><color=#FFCD68>la gallina.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859394
+    m_Localized: "Pl\xE1ntala para<br><color=#FFCD68>cultivar trigo.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859395
+    m_Localized: Para la vaca<br><color=#FFCD68>o el molino.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973822365696
+    m_Localized: "Coc\xEDnalo para<br><color=#FFCD68>hacer tortilla.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531520
+    m_Localized: "Cocina huevo,<br><color=#FFCD68>ma\xEDz o carne.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531521
+    m_Localized: Se prepara<br><color=#FFCD68>con huevo.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531522
+    m_Localized: "Se preparan<br><color=#FFCD68>con ma\xEDz.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531523
+    m_Localized: Se elabora<br><color=#FFCD68>con leche.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661008080896
+    m_Localized: Dos forman<br><color=#FFCD68>un proyecto.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441024
+    m_Localized: "Comb\xEDnalo<br><color=#FFCD68>con recursos.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441025
+    m_Localized: Convierte la<br><color=#FFCD68>leche en queso.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441026
+    m_Localized: Saca semillas<br><color=#FFCD68>de tus cultivos.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441027
+    m_Localized: "Pl\xE1ntala para<br><color=#FFCD68>cultivar flores.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441028
+    m_Localized: Pesca con ella<br><color=#FFCD68>en el lago.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441029
+    m_Localized: Escamas de<br><color=#FFCD68>mil colores.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441030
+    m_Localized: Un pez con<br><color=#FFCD68>armadura.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441031
+    m_Localized: Une dos para<br><color=#FFCD68>hacer medicina.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441032
+    m_Localized: Cura vacas<br><color=#FFCD68>y gallinas.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187571548160
+    m_Localized: Molino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908288
+    m_Localized: Muele cada carta de trigo para obtener un saco de harina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908289
+    m_Localized: Muele trigo<br><color=#FFCD68>y da harina.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908290
+    m_Localized: Harina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908291
+    m_Localized: Ponla en el horno para hacer pan o sobre un proyecto para construir
+      un horno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908292
+    m_Localized: Al horno<br><color=#FFCD68>para hacer pan.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908293
+    m_Localized: Horno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908294
+    m_Localized: Hornea un pan por cada saco de harina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908295
+    m_Localized: Convierte la<br><color=#FFCD68>harina en pan.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908296
+    m_Localized: Pan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908297
+    m_Localized: "Una hogaza dorada reci\xE9n salida del horno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908298
+    m_Localized: "Reci\xE9n salido<br><color=#FFCD68>del horno.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981013995520
+    m_Localized: Donde crece<br><color=#FFCD68>la familia.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744256
+    m_Localized: Un filete<br><color=#FFCD68>muy tierno.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744257
+    m_Localized: Convierte una<br><color=#FFCD68>vaca en carne.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744258
+    m_Localized: "A\xFAn vale<br><color=#FFCD68>una moneda.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744259
+    m_Localized: Hamburguesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744260
+    m_Localized: Se prepara cocinando carne en la cocina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744261
+    m_Localized: Se prepara<br><color=#FFCD68>con carne.</color>
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,652 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Card Data Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Card Data
+  m_TableCollectionNameGuidString: 24a8448ec54331440b790fe58e034bb3
+  m_Entries:
+  - m_Id: 887910400
+    m_Key: CardTitle:abeja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881920
+    m_Key: CardDescription:abeja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881921
+    m_Key: CardTitle:Anguila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881922
+    m_Key: CardDescription:Anguila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881923
+    m_Key: CardTitle:Basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881924
+    m_Key: CardDescription:Basura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881925
+    m_Key: CardTitle:Blue Prints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881926
+    m_Key: CardDescription:Blue Prints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881927
+    m_Key: "CardTitle:Ca\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881928
+    m_Key: "CardDescription:Ca\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881929
+    m_Key: CardTitle:Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881930
+    m_Key: CardDescription:Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881931
+    m_Key: CardTitle:Carpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881932
+    m_Key: CardDescription:Carpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881933
+    m_Key: CardTitle:Caserio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881934
+    m_Key: CardDescription:Caserio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881935
+    m_Key: CardTitle:Cocina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881936
+    m_Key: CardDescription:Cocina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881937
+    m_Key: CardTitle:Criadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881938
+    m_Key: CardDescription:Criadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881939
+    m_Key: CardTitle:Engranaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881940
+    m_Key: CardDescription:Engranaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881941
+    m_Key: CardTitle:Esturion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881942
+    m_Key: CardDescription:Esturion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881943
+    m_Key: CardTitle:FarmLand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881944
+    m_Key: CardDescription:FarmLand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881945
+    m_Key: CardTitle:Flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881946
+    m_Key: CardDescription:Flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881947
+    m_Key: CardTitle:Gallina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881948
+    m_Key: CardDescription:Gallina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881949
+    m_Key: CardTitle:Heno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881950
+    m_Key: CardDescription:Heno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881951
+    m_Key: CardTitle:Huevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881952
+    m_Key: CardDescription:Huevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881953
+    m_Key: CardTitle:Lago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881954
+    m_Key: CardDescription:Lago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881955
+    m_Key: CardTitle:Leche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881956
+    m_Key: CardDescription:Leche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881957
+    m_Key: CardTitle:Maiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881958
+    m_Key: CardDescription:Maiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881959
+    m_Key: CardTitle:Matadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881960
+    m_Key: CardDescription:Matadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881961
+    m_Key: CardTitle:Medicina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881962
+    m_Key: CardDescription:Medicina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881963
+    m_Key: CardTitle:Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881964
+    m_Key: CardDescription:Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881965
+    m_Key: CardTitle:Miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881966
+    m_Key: CardDescription:Miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881967
+    m_Key: CardTitle:Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881968
+    m_Key: CardDescription:Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881969
+    m_Key: CardTitle:Palomitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881970
+    m_Key: CardDescription:Palomitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881971
+    m_Key: CardTitle:Panacea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881972
+    m_Key: CardDescription:Panacea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881973
+    m_Key: CardTitle:Panal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881974
+    m_Key: CardDescription:Panal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881975
+    m_Key: CardTitle:Queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881976
+    m_Key: CardDescription:Queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881977
+    m_Key: CardTitle:Ramo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881978
+    m_Key: CardDescription:Ramo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881979
+    m_Key: CardTitle:Semilla Flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881980
+    m_Key: CardDescription:Semilla Flor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881981
+    m_Key: CardTitle:Semilla Heno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881982
+    m_Key: CardDescription:Semilla Heno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881983
+    m_Key: CardTitle:Semilla Maiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881984
+    m_Key: CardDescription:Semilla Maiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881985
+    m_Key: CardTitle:Semillera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881986
+    m_Key: CardDescription:Semillera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881987
+    m_Key: CardTitle:Sobre Animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881988
+    m_Key: CardDescription:Sobre Animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881989
+    m_Key: CardTitle:Sobre Cultivos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881990
+    m_Key: CardDescription:Sobre Cultivos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881991
+    m_Key: CardTitle:Sobre Edificios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881992
+    m_Key: CardDescription:Sobre Edificios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881993
+    m_Key: CardTitle:Sobre Inicio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881994
+    m_Key: CardDescription:Sobre Inicio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881995
+    m_Key: CardTitle:Sobre Pesca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881996
+    m_Key: CardDescription:Sobre Pesca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881997
+    m_Key: CardTitle:Sobre recursos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881998
+    m_Key: CardDescription:Sobre recursos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881999
+    m_Key: CardTitle:Tesoro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882000
+    m_Key: CardDescription:Tesoro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882001
+    m_Key: CardTitle:Tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882002
+    m_Key: CardDescription:Tortilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882003
+    m_Key: CardTitle:Trucha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882004
+    m_Key: CardDescription:Trucha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882005
+    m_Key: CardTitle:Vaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882006
+    m_Key: CardDescription:Vaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446535790592
+    m_Key: StationTitle:Seeds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345024
+    m_Key: StationDescription:Seeds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345025
+    m_Key: StationTitle:Farm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345026
+    m_Key: StationDescription:Farm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345027
+    m_Key: StationTitle:Resources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345028
+    m_Key: StationDescription:Resources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345029
+    m_Key: StationTitle:Fishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345030
+    m_Key: StationDescription:Fishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539328
+    m_Key: CardTitle:ComprarSobresSemillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539329
+    m_Key: CardDescription:ComprarSobresSemillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539330
+    m_Key: CardTitle:ComprarSobresSemillas (1)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539331
+    m_Key: CardDescription:ComprarSobresSemillas (1)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539332
+    m_Key: CardTitle:ComprarSobresSemillas (3)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539333
+    m_Key: CardDescription:ComprarSobresSemillas (3)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539334
+    m_Key: CardTitle:ComprarSobresSemillas (4)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539335
+    m_Key: CardDescription:ComprarSobresSemillas (4)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746570702848
+    m_Key: CardDescription:Vaca:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062976
+    m_Key: CardDescription:Gallina:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062977
+    m_Key: CardDescription:Leche:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894383898624
+    m_Key: CardDescription:Flor:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258752
+    m_Key: CardDescription:abeja:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258753
+    m_Key: CardDescription:Panal:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258754
+    m_Key: CardDescription:Miel:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258755
+    m_Key: CardDescription:Ramo:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005625004032
+    m_Key: CardDescription:Lago:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364160
+    m_Key: CardDescription:Carpa:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364161
+    m_Key: CardDescription:Anguila:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364162
+    m_Key: CardDescription:Tesoro:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364163
+    m_Key: CardDescription:Ness:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495503499264
+    m_Key: CardDescription:FarmLand:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859392
+    m_Key: CardDescription:Semilla Maiz:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859393
+    m_Key: CardDescription:Maiz:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859394
+    m_Key: CardDescription:Semilla Heno:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859395
+    m_Key: CardDescription:Heno:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973822365696
+    m_Key: CardDescription:Huevo:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531520
+    m_Key: CardDescription:Cocina:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531521
+    m_Key: CardDescription:Tortilla:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531522
+    m_Key: CardDescription:Palomitas:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531523
+    m_Key: CardDescription:Queso:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661008080896
+    m_Key: CardDescription:Engranaje:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441024
+    m_Key: CardDescription:Blue Prints:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441025
+    m_Key: CardDescription:Caserio:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441026
+    m_Key: CardDescription:Semillera:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441027
+    m_Key: CardDescription:Semilla Flor:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441028
+    m_Key: "CardDescription:Ca\xF1a:Rule"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441029
+    m_Key: CardDescription:Trucha:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441030
+    m_Key: CardDescription:Esturion:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441031
+    m_Key: CardDescription:Panacea:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441032
+    m_Key: CardDescription:Medicina:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187571548160
+    m_Key: CardTitle:Molino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908288
+    m_Key: CardDescription:Molino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908289
+    m_Key: CardDescription:Molino:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908290
+    m_Key: CardTitle:Harina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908291
+    m_Key: CardDescription:Harina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908292
+    m_Key: CardDescription:Harina:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908293
+    m_Key: CardTitle:Horno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908294
+    m_Key: CardDescription:Horno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908295
+    m_Key: CardDescription:Horno:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908296
+    m_Key: CardTitle:Pan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908297
+    m_Key: CardDescription:Pan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908298
+    m_Key: CardDescription:Pan:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981013995520
+    m_Key: CardDescription:Criadero:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744256
+    m_Key: CardDescription:Carne:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744257
+    m_Key: CardDescription:Matadero:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744258
+    m_Key: CardDescription:Basura:Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744259
+    m_Key: CardTitle:Hamburguesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744260
+    m_Key: CardDescription:Hamburguesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744261
+    m_Key: CardDescription:Hamburguesa:Rule
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1828053034143842306
+  references:
+    version: 2
+    RefIds:
+    - rid: 1828053034143842306
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1793031855084

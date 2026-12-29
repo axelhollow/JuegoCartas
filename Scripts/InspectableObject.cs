@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
 
 public class InspectableObject : MonoBehaviour
 {
@@ -11,4 +8,9 @@ public class InspectableObject : MonoBehaviour
     public string descriptionENG;
     public int valor;
 
+    private void Awake()
+    {
+        if (CardLocalizationKeys.ShouldLocalizeTitle(gameObject) && GetComponent<LocalizedCardTitleOverlay>() == null)
+            gameObject.AddComponent<LocalizedCardTitleOverlay>();
+    }
 }

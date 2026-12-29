@@ -18,13 +18,14 @@ public class MenuDeslizante : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.BoardBlocked) return;
         if (Input.GetKeyDown(KeyCode.Tab))
         {
             AlternarMenu();
         }
 
         Vector2 destino = estaAbierto ? posicionVisible : posicionOculta;
-        menuPanel.anchoredPosition = Vector2.Lerp(menuPanel.anchoredPosition, destino, Time.deltaTime * velocidad);
+        menuPanel.anchoredPosition = Vector2.Lerp(menuPanel.anchoredPosition, destino, Time.unscaledDeltaTime * velocidad);
     }
 
     public void AlternarMenu()

@@ -13,6 +13,7 @@ public class MovimientoCamara : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.BoardBlocked) { posicionAnterior = Input.mousePosition; return; }
         if (Input.GetMouseButtonDown(1)) // Botón derecho del ratón
         {
             posicionAnterior = Input.mousePosition;

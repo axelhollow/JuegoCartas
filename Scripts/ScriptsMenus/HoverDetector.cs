@@ -8,6 +8,12 @@ public class HoverDetector : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.PointerBlocked)
+        {
+            if (lastHovered) infoPanel.HideInfo();
+            lastHovered = null;
+            return;
+        }
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
 

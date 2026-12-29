@@ -15,14 +15,17 @@ public class AcomodarHijos : MonoBehaviour
         {
 
             //Ordenar a los hijos
+            int position = 1;
             for (int i = 0; i < transform.childCount; i++)
             {
-                if(transform.GetChild(i).name=="Canvas")continue;
+                
                 Transform hijo = transform.GetChild(i);
+                if (hijo.GetComponent<CartasJson>() == null) continue;
+                position++;
                 Vector3 nuevaPos = transform.position;
 
-                nuevaPos.y += alturaEntreHijos * (i + 1);           // Apila en altura
-                nuevaPos.z += escaleraOffset * (i + 1);             // Desplaza hacia atr�s (como escalera)
+                nuevaPos.y += alturaEntreHijos * position;           // Apila en altura
+                nuevaPos.z += escaleraOffset * position;             // Desplaza hacia atr�s (como escalera)
 
                 hijo.position = nuevaPos;
             }

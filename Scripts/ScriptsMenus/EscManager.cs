@@ -4,14 +4,18 @@ using UnityEngine;
 
 public class EscManager : MonoBehaviour
 {
-    private bool isPaused = false;
+    private static EscManager active;
+    public static bool IsOpen => active && active.canvasMenuEsc.activeInHierarchy;
+    private float previousSpeed;
+    private bool previousPause;
     public GameObject canvasMenuEsc;
 
     void Update()
     {
+        if (FusionGuide.ConsumesKeys) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (isPaused)
+            if (IsOpen)
                 ResumeGame();
             else
                 PauseGame();
@@ -20,20 +24,21 @@ public class EscManager : MonoBehaviour
 
     void PauseGame()
     {
-        Time.timeScale = 0f;   // Detiene el tiempo del juego
-        isPaused = true;
-        // Aquí puedes activar un menú de pausa, por ejemplo:
-        // pauseMenu.SetActive(true);
-        Debug.Log("Juego pausado");
+        if (GameManager.BoardBlocked) return;
+        active = this;
+        previousSpeed = Time.timeScale;
+        previousPause = GameManager.EstaPausado;
+        Time.timeScale = 0f;
+        GameManager.PausarJuego(true);
         canvasMenuEsc.SetActive(true);
     }
 
     public void ResumeGame()
     {
-        Time.timeScale = 1f;   // Reanuda el tiempo del juego
-        isPaused = false;
-
-        Debug.Log("Juego reanudado");
+        if (active != this) return;
+        active = null;
+        Time.timeScale = previousSpeed;
+        GameManager.PausarJuego(previousPause);
         canvasMenuEsc.SetActive(false);
     }
 }

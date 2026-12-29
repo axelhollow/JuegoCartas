@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using TMPro;
 using System.Collections;
@@ -27,6 +27,7 @@ public class DayCycleManager : MonoBehaviour
 
     [Header("Canvas UI")]
     public Canvas canvasUI;
+    public Button recipeButton;
         [Header("Canvas Victoria")]
     public GameObject panelResumenDia;
 
@@ -49,6 +50,25 @@ public class DayCycleManager : MonoBehaviour
     public GameObject EstacionFill;
 
     public event Action OnDayEnded;
+
+    [Serializable]
+    private class DailyBalance
+    {
+        public TextMeshProUGUI before, target, total, tomorrow;
+
+        public void Display(int coins, int cost, int difference, int nextTarget)
+        {
+            bool paid = difference >= 0;
+            before.text = coins.ToString();
+            target.text = paid ? "- " + cost : cost.ToString();
+            // The loss screen shows the shortfall. No payment is taken on defeat.
+            total.text = Math.Abs(difference).ToString();
+            tomorrow.text = nextTarget.ToString();
+        }
+    }
+
+    [SerializeField] private DailyBalance victoryBalance;
+    [SerializeField] private DailyBalance defeatBalance;
 
     [Header("Objetivo del dia")]
     private int objetivo;
@@ -73,8 +93,52 @@ public class DayCycleManager : MonoBehaviour
 
 
     float tiempodediausado;
+    private int lastLocalizedSeason = -1;
+    public static DayCycleManager Instance { get; private set; }
+    // Retain legacy season data without advancing it or applying a seasonal modifier.
+    public static bool SeasonsEnabled => false;
+    public static int CurrentSeasonIndex => SeasonsEnabled && Instance ? Instance.estacionActual : 0;
+    public float ElapsedToday => tiempodediausado + timer;
+    private bool clockRestored;
+    public void RestoreClock(int day, float elapsed, int season, int seasonDay)
+    {
+        clockRestored = true;
+        currentDay = Mathf.Max(1, day);
+        timer = 0f;
+        tiempodediausado = Mathf.Clamp(elapsed, 0, dayDuration);
+        estacionActual = Mathf.Clamp(season,1,4);
+        diaEstacion = Mathf.Clamp(seasonDay,1,3);
+        if (dayProgressSlider) {
+            dayProgressSlider.maxValue = dayDuration;
+            dayProgressSlider.value = tiempodediausado;
+        }
+        UpdateDayUI();
+        CalcularObjetivoDelDia();
+        RefreshSeasonLocalization();
+    }
 
+    private void Awake()
+    {
+        Instance = this;
+        GameManager.SetBoardSpeed(1f);
+        AudioManager.EnsureForBoard();
+        FusionGuide.Install(this);
+        BoardEffects.Install(this);
+        PackProgress.Install(this);
+    }
 
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+        Instance = null;
+        GameManager.SetBoardSpeed(1f);
+    }
+
+    private void LateUpdate()
+    {
+        // Mouse picking runs before Update, and a frame can have no physics step.
+        Physics.SyncTransforms();
+    }
 
     public void ReseteDeMisionesYEstaciones()
     {
@@ -90,10 +154,14 @@ public class DayCycleManager : MonoBehaviour
     void Start()
     {
 
-        currentDay=int.Parse(PlayerPrefs.GetString("NumDia", "1").Replace("Día","").Trim());
-        tiempodediausado = PlayerPrefs.GetFloat("DiaBarra", 0f);
+        if (!clockRestored)
+        {
+            int.TryParse(PlayerPrefs.GetString("NumDia","1").Replace("Día","").Trim(),out int savedDay);
+            RestoreClock(savedDay,PlayerPrefs.GetFloat("DiaBarra",0f),estacionActual,diaEstacion);
+        }
         imagenUI.gameObject.SetActive(false);
         UpdateDayUI();
+        RefreshSeasonLocalization();
 
 
         //le damos un valor al mx del slider
@@ -114,6 +182,9 @@ public class DayCycleManager : MonoBehaviour
 
     void Update()
     {
+        if (lastLocalizedSeason != estacionActual)
+            RefreshSeasonLocalization();
+
         if (GameManager.EstaPausado != true)
         {
             timer += Time.deltaTime;
@@ -122,14 +193,14 @@ public class DayCycleManager : MonoBehaviour
             {
                 tiempodediausado = 0f;
                 timer = 0f;
+                int completedGoal = objetivo;
                 currentDay++;
                 UpdateDayUI();
-                DiaEstacionUpdate();
+                if (SeasonsEnabled) DiaEstacionUpdate();
                 OnDayEnded?.Invoke();
-                ShowEndOfDaySummary();
-                //OBJETIVO DEL DIA
-                 objetivoActivado=false;
+                objetivoActivado = false;
                 CalcularObjetivoDelDia();
+                ShowEndOfDaySummary(completedGoal, objetivo);
             }
 
             if (dayProgressSlider != null)
@@ -170,75 +241,47 @@ public class DayCycleManager : MonoBehaviour
     {
         estacionActual++;
         if (estacionActual > 4)
-        {
             estacionActual = 1;
-        }
-
-        Image image = EstacionFill.GetComponent<Image>();
-        Color color;
-        switch (estacionActual)
-        {
-            case 1:
-                if (ColorUtility.TryParseHtmlString("#8EE68E", out color))
-                {
-                    if(LanguageManager.Instance.idiomaActual == "es")
-                    {
-                        textoEstacion.GetComponent<TextMeshProUGUI>().text = "Primavera";
-                    }
-                    if(LanguageManager.Instance.idiomaActual == "en")
-                    {
-                         textoEstacion.GetComponent<TextMeshProUGUI>().text = "Spring";
-                    }
-                    image.color = color;
-                }
-                break;
-            case 2:
-                if (ColorUtility.TryParseHtmlString("#ffd445ff", out color))
-                {
-                    if(LanguageManager.Instance.idiomaActual == "es")
-                    {
-                        textoEstacion.GetComponent<TextMeshProUGUI>().text = "Verano";
-                    }
-                    if(LanguageManager.Instance.idiomaActual == "en")
-                    {
-                         textoEstacion.GetComponent<TextMeshProUGUI>().text = "Summer";
-                    }
-                    image.color = color;
-                }
-                break;
-            case 3:
-                if (ColorUtility.TryParseHtmlString("#ff932fff", out color))
-                {
-                    if(LanguageManager.Instance.idiomaActual == "es")
-                    {
-                        textoEstacion.GetComponent<TextMeshProUGUI>().text = "Otoño";
-                    }
-                    if(LanguageManager.Instance.idiomaActual == "en")
-                    {
-                         textoEstacion.GetComponent<TextMeshProUGUI>().text = "Autumn";
-                    }
-                    image.color = color;
-                }
-                break;
-            case 4:
-
-                if (ColorUtility.TryParseHtmlString("#4BB2D9", out color))
-                {
-                    if(LanguageManager.Instance.idiomaActual == "es")
-                    {
-                        textoEstacion.GetComponent<TextMeshProUGUI>().text = "Invierno";
-                    }
-                    if(LanguageManager.Instance.idiomaActual == "en")
-                    {
-                         textoEstacion.GetComponent<TextMeshProUGUI>().text = "Winter";
-                    }
-                    image.color = color;
-                }
-                break;
-        }
-
+        RefreshSeasonLocalization();
     }
-#endregion
+
+    public void RefreshSeasonLocalization()
+    {
+        if (!SeasonsEnabled)
+        {
+            lastLocalizedSeason = estacionActual;
+            if (textoEstacion && textoEstacion.transform.parent)
+                textoEstacion.transform.parent.gameObject.SetActive(false);
+            return;
+        }
+        if (textoEstacion == null)
+            return;
+
+        int season = Mathf.Clamp(estacionActual, 1, 4);
+        string[] keys = { "SeasonSpring", "SeasonSummer", "SeasonAutumn", "SeasonWinter" };
+        string[] fallbacks = { "Primavera", "Verano", "Otoño", "Invierno" };
+        TextMeshProUGUI seasonText = textoEstacion.GetComponent<TextMeshProUGUI>();
+        if (seasonText != null)
+        {
+            LocalizedTextLabel localizer = seasonText.GetComponent<LocalizedTextLabel>();
+            if (localizer == null)
+                localizer = seasonText.gameObject.AddComponent<LocalizedTextLabel>();
+            localizer.Configure("UI String Table", keys[season - 1], fallbacks[season - 1], seasonText);
+        }
+
+        if (EstacionFill != null)
+        {
+            Image image = EstacionFill.GetComponent<Image>();
+            if (image != null)
+            {
+                string[] colors = { "#8EE68E", "#ffd445ff", "#ff932fff", "#4BB2D9" };
+                if (ColorUtility.TryParseHtmlString(colors[season - 1], out Color color))
+                    image.color = color;
+            }
+        }
+        lastLocalizedSeason = season;
+    }
+
     void SpawnDeEstcion(List<GameObject> listacartas)
     {
         int numero = UnityEngine.Random.Range(1, 3);
@@ -269,6 +312,7 @@ public class DayCycleManager : MonoBehaviour
         }
     }
  
+    #endregion
 
     public void CalcularObjetivoDelDia()
     {
@@ -359,93 +403,31 @@ return false;
     }
     */
 
-#region Victoria o derota
-    void ShowEndOfDaySummary()
+    private void ShowEndOfDaySummary(int completedGoal, int nextGoal)
     {
         Time.timeScale = 0f;
+        GameManager.PausarJuego(true);
         canvasUI.gameObject.SetActive(false);
-        panelResumenDia.gameObject.SetActive(false);
-        canvasDerrota.gameObject.SetActive(false);
-        //recuoeramos la cantidad de monedas que tenemos
-        int cantidadMonedas = int.Parse(monedasActuales.text);
 
+        int coins = int.Parse(monedasActuales.text);
+        int difference = coins - completedGoal;
+        bool paid = difference >= 0;
+        if (paid)
+            monedasActuales.text = difference.ToString();
 
-        // Objetico monedas + cartas
-       /* if (objetivoCarta != CardEnum.Rojo) 
-        {
-            print(objetivoCarta);
-            if (ComprobarSiTieneLaCarta(objetivoCarta)==true && cantidadMonedas >= objetivo)
-            {
-                print("ganaste");
-                panelResumenDia.SetActive(true);
-                printVictoria();
-            }
-            //PERDER
-           if(ComprobarSiTieneLaCarta(objetivoCarta)==false || cantidadMonedas < objetivo)
-            {
-                print("Perdiste, NO TIENES "+objetivoCarta);
-                canvasDerrota.gameObject.SetActive(true);
-                    printDerrota();
-
-            }
-        }*/
-
-        // objetivo solo monedas
-      if(objetivoCarta == CardEnum.Rojo)
-        {
-            if (cantidadMonedas >= objetivo)
-            {
-                int monedasFinales=cantidadMonedas-objetivo;
-                monedasActuales.text=monedasFinales+"";
-                panelResumenDia.SetActive(true);
-                printVictoria();
-                
-            }
-            else 
-            {
-                printDerrota();
-                canvasDerrota.gameObject.SetActive(true);
-
-            }
-        }
-    }
-#endregion
-    void printVictoria() 
-    {
-
-            if (LanguageManager.Instance.idiomaActual == "es")
-            {
-                textResultado.text = "Objetivo cumplido";
-            }
-        
+        DailyBalance balance = paid ? victoryBalance : defeatBalance;
+        balance.Display(coins, completedGoal, difference, nextGoal);
+        panelResumenDia.SetActive(paid);
+        canvasDerrota.gameObject.SetActive(!paid);
     }
 
-   void printDerrota()
-    {
-        
-            if (LanguageManager.Instance.idiomaActual == "es")
-            {
-                textResultado.text = "Objetivo NO cumplido";
-            }
-    } 
-
-/// <summary>
-/// Boton continuar el juego en el boton del resumen del dia
-/// </summary>
     public void ContinuarJuego()
     {
-        //Dejar como boton activo el x1
-
-        Color colorVerdeClaro = new Color(142f / 255f, 230f / 255f, 142f / 255f);
-
-
-        BottonPause.GetComponentInChildren<TextMeshProUGUI>().color = Color.white;
-        BottonPlay.GetComponentInChildren<TextMeshProUGUI>().color = colorVerdeClaro;
-        BotonX2.GetComponentInChildren<TextMeshProUGUI>().color = Color.white;
-
-
         Time.timeScale = 1f;
+        GameManager.PausarJuego(false);
         canvasUI.gameObject.SetActive(true);
+        var speed = BottonPlay.GetComponentInParent<BotonesVelocidad>();
+        if (speed != null) speed.JuegoEnPausa(false);
         if (panelResumenDia != null)
             panelResumenDia.SetActive(false);
     }

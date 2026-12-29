@@ -1,0 +1,656 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Card Data_fr
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 24a8448ec54331440b790fe58e034bb3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887910400
+    m_Localized: Abeille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881920
+    m_Localized: "Transforme le pollen des fleurs en d\xE9licieux miel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881921
+    m_Localized: Anguille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881922
+    m_Localized: Visqueuse et dangereuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881923
+    m_Localized: "D\xE9chets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881924
+    m_Localized: "Vendez-les au march\xE9 pour une pi\xE8ce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881925
+    m_Localized: Plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881926
+    m_Localized: "Un plan g\xE9n\xE9rique pour construire tout ce que vous imaginez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881927
+    m_Localized: "Canne \xE0 p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881928
+    m_Localized: Utilisez-la pour attraper quelque chose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881929
+    m_Localized: Viande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881930
+    m_Localized: "En cuisine, pr\xE9parez un burger. Sur un plan, construisez une
+      cuisine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881931
+    m_Localized: Carpe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881932
+    m_Localized: Un poisson commun, assez fade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881933
+    m_Localized: Fromagerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881934
+    m_Localized: "Le lieu magique o\xF9 l'on fabrique le fromage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881935
+    m_Localized: Cuisine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881936
+    m_Localized: "Avec des \u0153ufs, du ma\xEFs ou de la viande, faites une omelette,
+      du pop-corn ou un burger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881937
+    m_Localized: "Enclos d'\xE9levage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881938
+    m_Localized: "Deux vaches ou deux poules en bonne sant\xE9 donnent un troisi\xE8me
+      animal de la m\xEAme esp\xE8ce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881939
+    m_Localized: Engrenages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881940
+    m_Localized: "Un seul ne sert \xE0 rien, mais deux..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881941
+    m_Localized: Esturgeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881942
+    m_Localized: "Un poisson embl\xE9matique de la p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881943
+    m_Localized: Terre agricole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881944
+    m_Localized: Une terre fertile pour planter et faire pousser vos cultures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881945
+    m_Localized: Fleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881946
+    m_Localized: Une jolie fleur, cadeau du printemps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881947
+    m_Localized: Poule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881948
+    m_Localized: "Donnez-lui du ma\xEFs pour des \u0153ufs ou placez-la sur un plan
+      pour b\xE2tir un enclos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881949
+    m_Localized: "Bl\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881950
+    m_Localized: "Donnez-le \xE0 la vache pour avoir du lait ou moulez-le en farine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881951
+    m_Localized: "\u0152uf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881952
+    m_Localized: "D\xE9licieux et riche en prot\xE9ines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881953
+    m_Localized: Lac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881954
+    m_Localized: Un lac plein de poissons et d'autres choses...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881955
+    m_Localized: Lait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881956
+    m_Localized: "L'or blanc, ingr\xE9dient de base du fromage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881957
+    m_Localized: "Ma\xEFs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881958
+    m_Localized: 'Nourrissez les poules ou faites du pop-corn : les deux sont de
+      bonnes options'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881959
+    m_Localized: Abattoir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881960
+    m_Localized: Transforme une vache en viande. Se construit avec un plan et une
+      vache.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881961
+    m_Localized: "M\xE9dicament"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881962
+    m_Localized: Soigne toutes sortes d'animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881963
+    m_Localized: "March\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881964
+    m_Localized: Faites glisser une carte pour la vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881965
+    m_Localized: Miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881966
+    m_Localized: "Sucr\xE9, naturel et pr\xE9cieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881967
+    m_Localized: Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881968
+    m_Localized: "Le monstre l\xE9gendaire du lac"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881969
+    m_Localized: Pop-corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881970
+    m_Localized: "Une collation l\xE9g\xE8re et croustillante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881971
+    m_Localized: "Panac\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881972
+    m_Localized: "Une plante m\xE9dicinale qui soigne tout"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881973
+    m_Localized: Rayon de miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881974
+    m_Localized: Transforme le pollen des fleurs en miel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881975
+    m_Localized: Fromage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881976
+    m_Localized: "D\xE9licieux et tr\xE8s pr\xE9cieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881977
+    m_Localized: Bouquet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881978
+    m_Localized: "Un joli bouquet qui se vend \xE0 bon prix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881979
+    m_Localized: Graine de fleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881980
+    m_Localized: Des graines qui donnent des fleurs lorsqu'on les plante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881981
+    m_Localized: "Graine de bl\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881982
+    m_Localized: "Semez-la pour obtenir du bl\xE9 ou posez-la sur un plan pour b\xE2tir
+      un moulin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881983
+    m_Localized: "Graine de ma\xEFs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881984
+    m_Localized: "Des graines qui donnent du ma\xEFs d\xE9licieux pour les animaux
+      et les humains"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881985
+    m_Localized: "P\xE9pini\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881986
+    m_Localized: "Transforme les r\xE9coltes en graines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881987
+    m_Localized: Paquet d'animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881988
+    m_Localized: "Contient des cartes d'animaux et des cartes associ\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881989
+    m_Localized: Paquet de graines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881990
+    m_Localized: "Contient des cartes de graines et des cartes associ\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881991
+    m_Localized: Paquet de production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881992
+    m_Localized: "Contient des cartes de production et des cartes associ\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881993
+    m_Localized: "Paquet de d\xE9part"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881994
+    m_Localized: Contient quelques cartes pour commencer votre aventure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881995
+    m_Localized: "Paquet de p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881996
+    m_Localized: "Contient des lacs pour p\xEAcher et de vieilles cannes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881997
+    m_Localized: Paquet de ressources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881998
+    m_Localized: La nature vous donne tout ce dont vous avez besoin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881999
+    m_Localized: "Tr\xE9sor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882000
+    m_Localized: "Moins d\xE9licieux qu'un poisson, mais bien plus pr\xE9cieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882001
+    m_Localized: Omelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882002
+    m_Localized: "Une omelette moelleuse pr\xE9par\xE9e avec un \u0153uf frais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882003
+    m_Localized: Truite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882004
+    m_Localized: "Un poisson commun, mais tout aussi d\xE9licieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882005
+    m_Localized: Vache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882006
+    m_Localized: Bien nourrie, elle produit du lait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446535790592
+    m_Localized: Paquet de graines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345024
+    m_Localized: "Contient des cartes de graines et des cartes associ\xE9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345025
+    m_Localized: Paquet de ferme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345026
+    m_Localized: "Contient des cartes d'animaux et des cartes associ\xE9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345027
+    m_Localized: Paquet de ressources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345028
+    m_Localized: Contient des cartes de ressources de base.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345029
+    m_Localized: "Paquet de p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345030
+    m_Localized: "Contient des cannes \xE0 p\xEAche et des lacs o\xF9 p\xEAcher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539328
+    m_Localized: Paquet de graines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539329
+    m_Localized: "Contient des cartes de graines et des cartes associ\xE9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539330
+    m_Localized: Paquet de ferme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539331
+    m_Localized: "Contient des cartes d'animaux et des cartes associ\xE9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539332
+    m_Localized: Paquet de ressources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539333
+    m_Localized: Contient des cartes de ressources de base.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539334
+    m_Localized: "Paquet de p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539335
+    m_Localized: "Contient des cannes \xE0 p\xEAche et des lacs o\xF9 p\xEAcher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746570702848
+    m_Localized: "Donnez-lui du bl\xE9<br><color=#FFCD68>pour du lait.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062976
+    m_Localized: "Du ma\xEFs<br><color=#FFCD68>pour des \u0153ufs.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062977
+    m_Localized: Pour faire<br><color=#FFCD68>du fromage.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894383898624
+    m_Localized: Deux fleurs,<br><color=#FFCD68>un bouquet.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258752
+    m_Localized: Avec une fleur,<br><color=#FFCD68>elle fait du miel.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258753
+    m_Localized: Donne des fleurs<br><color=#FFCD68>pour du miel.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258754
+    m_Localized: "Doux, naturel<br><color=#FFCD68>et pr\xE9cieux.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258755
+    m_Localized: Deux fleurs,<br><color=#FFCD68>un bon prix.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005625004032
+    m_Localized: "P\xEAche avec<br><color=#FFCD68>une canne.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364160
+    m_Localized: "Un poisson<br><color=#FFCD68>\xE0 moustaches.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364161
+    m_Localized: Glissante<br><color=#FFCD68>et dangereuse.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364162
+    m_Localized: "Vaut plus qu\u2019un<br><color=#FFCD68>beau poisson.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364163
+    m_Localized: Le monstre<br><color=#FFCD68>du lac.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495503499264
+    m_Localized: Plante tes<br><color=#FFCD68>graines ici.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859392
+    m_Localized: "S\xE8me-la pour<br><color=#FFCD68>avoir du ma\xEFs.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859393
+    m_Localized: "Donne-le \xE0<br><color=#FFCD68>la poule.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859394
+    m_Localized: "Semez pour<br><color=#FFCD68>r\xE9colter du bl\xE9.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859395
+    m_Localized: Pour la vache<br><color=#FFCD68>ou le moulin.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973822365696
+    m_Localized: Fais-en<br><color=#FFCD68>une omelette.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531520
+    m_Localized: "\u0152ufs, ma\xEFs<br><color=#FFCD68>ou viande.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531521
+    m_Localized: "Pr\xE9par\xE9e<br><color=#FFCD68>avec un \u0153uf.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531522
+    m_Localized: "Pr\xE9par\xE9<br><color=#FFCD68>avec du ma\xEFs.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531523
+    m_Localized: "Fabriqu\xE9<br><color=#FFCD68>avec du lait.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661008080896
+    m_Localized: Deux donnent<br><color=#FFCD68>un plan.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441024
+    m_Localized: Combine avec<br><color=#FFCD68>des ressources.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441025
+    m_Localized: Change le lait<br><color=#FFCD68>en fromage.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441026
+    m_Localized: "Extrais des graines<br><color=#FFCD68>des r\xE9coltes.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441027
+    m_Localized: "S\xE8me-la pour<br><color=#FFCD68>avoir des fleurs.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441028
+    m_Localized: "P\xEAche avec elle<br><color=#FFCD68>dans le lac.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441029
+    m_Localized: "Des \xE9cailles<br><color=#FFCD68>multicolores.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441030
+    m_Localized: Un poisson<br><color=#FFCD68>en armure.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441031
+    m_Localized: "Deux donnent<br><color=#FFCD68>un m\xE9dicament.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441032
+    m_Localized: Soigne vaches<br><color=#FFCD68>et poules.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187571548160
+    m_Localized: Moulin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908288
+    m_Localized: "Transforme chaque carte de bl\xE9 en un sac de farine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908289
+    m_Localized: "Transforme le bl\xE9<br><color=#FFCD68>en farine.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908290
+    m_Localized: Farine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908291
+    m_Localized: "Faites du pain au four ou posez la farine sur un plan pour b\xE2tir
+      un four."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908292
+    m_Localized: Au four pour<br><color=#FFCD68>faire du pain.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908293
+    m_Localized: Four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908294
+    m_Localized: Cuit un pain par sac de farine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908295
+    m_Localized: Transforme la<br><color=#FFCD68>farine en pain.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908296
+    m_Localized: Pain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908297
+    m_Localized: "Un pain dor\xE9 qui sort du four."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908298
+    m_Localized: Tout juste<br><color=#FFCD68>sorti du four.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981013995520
+    m_Localized: "Ici, la famille<br><color=#FFCD68>s\u2019agrandit.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744256
+    m_Localized: Un steak<br><color=#FFCD68>bien tendre.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744257
+    m_Localized: Transforme une<br><color=#FFCD68>vache en viande.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744258
+    m_Localized: "\xC7a vaut encore<br><color=#FFCD68>une pi\xE8ce.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744259
+    m_Localized: Burger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744260
+    m_Localized: "Faites cuire de la viande en cuisine pour pr\xE9parer un burger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744261
+    m_Localized: "Pr\xE9par\xE9 avec<br><color=#FFCD68>de la viande.</color>"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

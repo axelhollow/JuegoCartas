@@ -17,45 +17,27 @@ public class SaveSystem : MonoBehaviour
     public GameObject cicloDiaOBJ;
 
     public Image ColorEstacion;
-    public void Save()
+    public bool TrySave()
     {
-        SaveData data = new SaveData();
-
-        GameObject[] draggable = GameObject.FindGameObjectsWithTag("Draggable");
-        GameObject[] sobres = GameObject.FindGameObjectsWithTag("Sobre");
-
-        List<GameObject> allObjects = new List<GameObject>();
-        allObjects.AddRange(draggable);
-        allObjects.AddRange(sobres);
-
-        foreach (GameObject obj in allObjects)
+        try
         {
-            JsonCarta datosCarta = new JsonCarta();
-            datosCarta.prefabName = obj.name.Replace("(Clone)", "");
-            datosCarta.posX = obj.transform.position.x;
-            datosCarta.posY = obj.transform.position.y;
-            datosCarta.posZ = obj.transform.position.z;
-
-            data.listaCartas.Add(datosCarta);
+            DragAndDropController.CancelCurrent();
+            var data = SaveData.Capture(cicloDiaOBJ.GetComponent<DayCycleManager>(), int.Parse(monedas.text));
+            data.Write(Path.Combine(Application.persistentDataPath, saveFileName));
+            return true;
         }
+        catch (Exception e)
+        {
+            Debug.LogError("CardFarm: no se pudo guardar la partida. " + e.Message);
+            return false;
+        }
+    }
 
-        string json = JsonUtility.ToJson(data, true);
-        File.WriteAllText(Application.persistentDataPath + "/" + saveFileName, json);
-        print(Application.persistentDataPath + "/" + saveFileName);
-        //PlayerPref
+    public void Save() => TrySave();
 
-        PlayerPrefs.SetString("Monedas", monedas.text);
-        PlayerPrefs.SetString("NumDia", diaNumero.text);
-        float procentajeDia = barraDiaValor.value;
-        PlayerPrefs.SetFloat("DiaBarra", procentajeDia);
-        PlayerPrefs.SetString("Estacion", textoEstacion.text);
-        string hex = "#" + ColorUtility.ToHtmlStringRGBA(ColorEstacion.color);
-        PlayerPrefs.SetString("ColorEstacion", hex);
-        print("Color: "+ColorEstacion.color.ToString());
-
-        PlayerPrefs.SetInt("DiaEstacion", cicloDiaOBJ.GetComponent<DayCycleManager>().diaEstacion);
-        PlayerPrefs.SetInt("EstacionActual", cicloDiaOBJ.GetComponent<DayCycleManager>().estacionActual);
-
-        PlayerPrefs.Save();
+    public void SaveAndExit()
+    {
+        if (TrySave()) UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        else AudioManager.TryPlaySFX("Error");
     }
 }

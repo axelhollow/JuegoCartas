@@ -1,117 +1,83 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.UI;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BotonesVelocidad : MonoBehaviour
 {
-    private Button botonPausa;
-    private Button botonNormal;
-    private Button botonRapido;
+    [System.Serializable]
+    public struct EstadoBoton
+    {
+        public Button boton;
+        public Sprite inactivo;
+        public Sprite activo;
+
+        public void Mostrar(bool seleccionado)
+        {
+            boton.image.sprite = seleccionado ? activo : inactivo;
+        }
+    }
 
     public GameObject panelPausa;
+    public EstadoBoton pausa, reproduccion, rapido;
+    private static RectTransform barra;
+    private int estadoVisible = -1;
 
-    public Color colorActivo;
-    public Color colorInactivo = Color.white;
+    public static bool BlocksPointer => barra && barra.gameObject.activeInHierarchy &&
+        RectTransformUtility.RectangleContainsScreenPoint(barra, Input.mousePosition);
 
+    private void OnEnable()
+    {
+        barra = (RectTransform)transform;
+        estadoVisible = -1;
+    }
+
+    private void OnDisable()
+    {
+        if (barra == transform) barra = null;
+    }
+
+    private void Start()
+    {
+        pausa.boton.onClick.AddListener(() => JuegoEnPausa(true));
+        reproduccion.boton.onClick.AddListener(() => SetTiempo(1f));
+        rapido.boton.onClick.AddListener(() => SetTiempo(2f));
+        ActualizarColores();
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            //  tecla 1
-
-            JuegoEnPausa(true);
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            // tecla 2
-
-            SetTiempo(1f);
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            //  tecla 3
-
-            SetTiempo(2f);
-        }
-
-        
-        if(Time.timeScale==0f)
-        {
-            JuegoEnPausa(true);
-        }
-
+        if (GameManager.BoardBlocked) return;
+        if (Input.GetKeyDown(KeyCode.Alpha1)) JuegoEnPausa(true);
+        else if (Input.GetKeyDown(KeyCode.Alpha2)) SetTiempo(1f);
+        else if (Input.GetKeyDown(KeyCode.Alpha3)) SetTiempo(2f);
     }
 
-    void Start()
+    private void LateUpdate()
     {
-        panelPausa.SetActive(false);
-        botonPausa = GameObject.Find("BottonPause").GetComponent<Button>();
-        botonNormal = GameObject.Find("BottonPlay").GetComponent<Button>();
-        botonRapido = GameObject.Find("BottonX2").GetComponent<Button>();
+        // The guide temporarily stops the clock but preserves the player's speed.
+        if ((!GameManager.BoardBlocked || FarmTutorial.IsOpen) && EstadoActual != estadoVisible) ActualizarColores();
+    }
 
+    private int EstadoActual => GameManager.EstaPausado || Time.timeScale == 0f ? 0 :
+        Time.timeScale == 2f ? 2 : 1;
 
-
-        botonPausa.onClick.AddListener(() => JuegoEnPausa(true));
-        botonNormal.onClick.AddListener(() => SetTiempo(1f));
-        botonRapido.onClick.AddListener(() => SetTiempo(2f));
-
+    private void SetTiempo(float escala)
+    {
+        if (GameManager.BoardBlocked) return;
+        GameManager.SetBoardSpeed(escala);
         ActualizarColores();
     }
 
-    void SetTiempo(float escala)
+    public void JuegoEnPausa(bool detener)
     {
-        JuegoEnPausa(false);
-        Time.timeScale = escala;
-        ActualizarColores();
-    }
-
-    public void JuegoEnPausa(bool pausa)
-    {
-        var textoPausa = botonPausa.GetComponentInChildren<TextMeshProUGUI>();
-        GameManager.PausarJuego(pausa);
-
-        if (pausa == true)
-        {
-            textoPausa.color = colorActivo;
-            ActualizarColores();
-        }
-        else
-        {
-            textoPausa.color = colorInactivo;
-            ActualizarColores();
-        }
+        SetTiempo(detener ? 0f : 1f);
     }
 
     public void ActualizarColores()
     {
-        // Obtener referencias al TextMeshProUGUI de cada bot�n
-        var textoNormal = botonNormal.GetComponentInChildren<TextMeshProUGUI>();
-        var textoRapido = botonRapido.GetComponentInChildren<TextMeshProUGUI>();
-
-        // Colorear seg�n la escala de tiempo actual
-        if (Time.timeScale == 1f) 
-        {
-            textoNormal.color= colorActivo;
-            textoRapido.color = colorInactivo;
-            panelPausa.SetActive(false);
-        }
-        if (Time.timeScale == 2f)
-        {
-            textoRapido.color =colorActivo;
-            textoNormal.color = colorInactivo;
-            panelPausa.SetActive(false);
-        }
-        if (GameManager.EstaPausado == true) 
-        {
-            var textoPausa = botonPausa.GetComponentInChildren<TextMeshProUGUI>();
-            panelPausa.SetActive(true);
-            textoPausa.color = colorActivo;
-            textoNormal.color = colorInactivo;
-            textoRapido.color = colorInactivo;
-        }
-       
+        estadoVisible = EstadoActual;
+        panelPausa.SetActive(estadoVisible == 0);
+        pausa.Mostrar(estadoVisible == 0);
+        reproduccion.Mostrar(estadoVisible == 1);
+        rapido.Mostrar(estadoVisible == 2);
     }
 }

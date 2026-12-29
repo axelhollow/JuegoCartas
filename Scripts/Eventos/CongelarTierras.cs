@@ -1,54 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
+
 public class CongelarTierras : MonoBehaviour
 {
+    private bool winterState;
+    private bool initialized;
 
-    public GameObject textoEstacion;
-
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if(textoEstacion.GetComponent<TextMeshProUGUI>().text=="Invierno")
+        if (!DayCycleManager.SeasonsEnabled) return;
+        bool isWinter = DayCycleManager.CurrentSeasonIndex == 4;
+        if (initialized && winterState == isWinter)
+            return;
+
+        winterState = isWinter;
+        initialized = true;
+        foreach (GameObject obj in FindObjectsOfType<GameObject>())
         {
-      
-             GameObject[] todos = FindObjectsOfType<GameObject>();
-
-            foreach (GameObject obj in todos)
-            {
-                if (obj.name.Contains("FarmLand"))
-                {
-
-                    Transform invierno = obj.transform.Find("Canvas/Invierno");
-                    if (invierno != null)
-                    {
-                      
-                            invierno.gameObject.SetActive(true);
-
-                    }
-                }
-            }
+            if (!obj.name.Contains("FarmLand"))
+                continue;
+            Transform winterIndicator = obj.transform.Find("Canvas/Invierno");
+            if (winterIndicator != null)
+                winterIndicator.gameObject.SetActive(isWinter);
         }
-        if(textoEstacion.GetComponent<TextMeshProUGUI>().text!="Invierno")
-        {
-      
-             GameObject[] todos = FindObjectsOfType<GameObject>();
-
-            foreach (GameObject obj in todos)
-            {
-                if (obj.name.Contains("FarmLand"))
-                {
-
-                    Transform invierno = obj.transform.Find("Canvas/Invierno");
-                    if (invierno != null)
-                    {
-                            invierno.gameObject.SetActive(false);
-
-                    }
-                }
-            }
-        }
-        
     }
 }

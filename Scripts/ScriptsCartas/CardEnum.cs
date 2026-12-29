@@ -3,7 +3,7 @@ public enum CardEnum
     Rojo,
     Azul,
     Morado,
-    Heno,
+    Heno, // Wheat. Preserve the legacy identifier for existing saves and achievements.
     Leche,
     Queso,
     SemillaHeno,
@@ -32,5 +32,10 @@ public enum CardEnum
     SemillaFlor,
     Caña,
     Lago,
+    Harina,
+    Pan,
+    Hamburguesa,
+    Criadero,
+    Basura,
 }
 

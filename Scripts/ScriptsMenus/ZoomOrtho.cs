@@ -17,6 +17,7 @@ public class ZoomOrtho : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.BoardBlocked) return;
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         camara.orthographicSize -= scroll * velocidadZoom;
         camara.orthographicSize = Mathf.Clamp(camara.orthographicSize, zoomMin, zoomMax);

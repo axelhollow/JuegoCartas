@@ -1,0 +1,650 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Card Data_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 24a8448ec54331440b790fe58e034bb3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887910400
+    m_Localized: Bee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881920
+    m_Localized: Turns flower pollen into sweet honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881921
+    m_Localized: Eel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881922
+    m_Localized: Slimy and dangerous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881923
+    m_Localized: Trash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881924
+    m_Localized: Sell it at the market for one coin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881925
+    m_Localized: Blueprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881926
+    m_Localized: A general blueprint for building whatever you can imagine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881927
+    m_Localized: Fishing rod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881928
+    m_Localized: Use it to catch something
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881929
+    m_Localized: Meat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881930
+    m_Localized: Use in the kitchen for a burger or place on a blueprint to build
+      a kitchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881931
+    m_Localized: Carp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881932
+    m_Localized: A common fish, rather bland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881933
+    m_Localized: Cheese dairy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881934
+    m_Localized: The magical place where cheese is made
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881935
+    m_Localized: Kitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881936
+    m_Localized: Cook eggs, corn or meat to make omelettes, popcorn or burgers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881937
+    m_Localized: Breeding pen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881938
+    m_Localized: Two healthy cows or two healthy hens produce a third animal of the
+      same kind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881939
+    m_Localized: Gears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881940
+    m_Localized: One is useless, but two...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881941
+    m_Localized: Sturgeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881942
+    m_Localized: A prized fish for any angler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881943
+    m_Localized: Farmland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881944
+    m_Localized: Fertile soil for planting seeds and growing crops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881945
+    m_Localized: Flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881946
+    m_Localized: A beautiful flower, a gift of spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881947
+    m_Localized: Hen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881948
+    m_Localized: Feed her corn for eggs. Place her on a blueprint to build a breeding
+      pen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881949
+    m_Localized: Wheat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881950
+    m_Localized: Feed it to a cow for milk or mill it into flour.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881951
+    m_Localized: Egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881952
+    m_Localized: Tasty and full of protein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881953
+    m_Localized: Lake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881954
+    m_Localized: A lake full of fish and other things...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881955
+    m_Localized: Milk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881956
+    m_Localized: White gold, the base ingredient for cheese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881957
+    m_Localized: Corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881958
+    m_Localized: Feed hens or make popcorn, both are great options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881959
+    m_Localized: Slaughterhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881960
+    m_Localized: Turns one cow into one meat card. Build with a blueprint and a cow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881961
+    m_Localized: Medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881962
+    m_Localized: Cures all kinds of animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881963
+    m_Localized: Market
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881964
+    m_Localized: Drag a card here to sell it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881965
+    m_Localized: Honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881966
+    m_Localized: Sweet, natural and valuable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881967
+    m_Localized: Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881968
+    m_Localized: The legendary lake monster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881969
+    m_Localized: Popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881970
+    m_Localized: A light and crunchy snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881971
+    m_Localized: Panacea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881972
+    m_Localized: A medicinal plant that cures everything
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881973
+    m_Localized: Honeycomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881974
+    m_Localized: Turns flower pollen into honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881975
+    m_Localized: Cheese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881976
+    m_Localized: Delicious and very valuable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881977
+    m_Localized: Bouquet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881978
+    m_Localized: A beautiful bouquet that sells for a good price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881979
+    m_Localized: Flower seed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881980
+    m_Localized: Seeds that grow flowers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881981
+    m_Localized: Wheat seed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881982
+    m_Localized: Plant to grow wheat. Add to a blueprint to build a mill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881983
+    m_Localized: Corn seed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881984
+    m_Localized: Seeds that grow tasty corn for animals and people
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881985
+    m_Localized: Seed maker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881986
+    m_Localized: Turns crops into seeds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881987
+    m_Localized: Animal pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881988
+    m_Localized: Contains animal cards and related cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881989
+    m_Localized: Seed pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881990
+    m_Localized: Contains seed cards and related cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881991
+    m_Localized: Production pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881992
+    m_Localized: Contains production cards and related cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881993
+    m_Localized: Starter pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881994
+    m_Localized: Contains a few cards to start your adventure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881995
+    m_Localized: Fishing pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881996
+    m_Localized: Contains lakes to fish in and old fishing rods
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881997
+    m_Localized: Resource pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881998
+    m_Localized: Nature provides everything you need
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881999
+    m_Localized: Treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882000
+    m_Localized: Not as tasty as fish, but much more valuable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882001
+    m_Localized: Omelet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882002
+    m_Localized: A fluffy omelet made with a fresh egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882003
+    m_Localized: Trout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882004
+    m_Localized: A common fish that is still delicious
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882005
+    m_Localized: Cow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882006
+    m_Localized: If you feed her well, she produces milk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446535790592
+    m_Localized: Seeds pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345024
+    m_Localized: Contains seed cards and related cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345025
+    m_Localized: Farm pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345026
+    m_Localized: Contains animal cards and related cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345027
+    m_Localized: Resource pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345028
+    m_Localized: Contains basic resource cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345029
+    m_Localized: Fishing pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345030
+    m_Localized: Contains fishing rods and lakes for fishing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539328
+    m_Localized: Seeds pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539329
+    m_Localized: Contains seed cards and related cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539330
+    m_Localized: Farm pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539331
+    m_Localized: Contains animal cards and related cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539332
+    m_Localized: Resource pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539333
+    m_Localized: Contains basic resource cards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539334
+    m_Localized: Fishing pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539335
+    m_Localized: Contains fishing rods and lakes for fishing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746570702848
+    m_Localized: Feed her wheat<br><color=#FFCD68>for milk.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062976
+    m_Localized: Feed her corn<br><color=#FFCD68>for eggs.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062977
+    m_Localized: Use it to<br><color=#FFCD68>make cheese.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894383898624
+    m_Localized: Pair two flowers<br><color=#FFCD68>for a bouquet.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258752
+    m_Localized: Makes honey<br><color=#FFCD68>with a flower.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258753
+    m_Localized: Give it flowers<br><color=#FFCD68>to get honey.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258754
+    m_Localized: Sweet, natural<br><color=#FFCD68>and valuable.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258755
+    m_Localized: Two flowers,<br><color=#FFCD68>a good price.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005625004032
+    m_Localized: Use a rod<br><color=#FFCD68>to fish here.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364160
+    m_Localized: A common fish<br><color=#FFCD68>with whiskers.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364161
+    m_Localized: Slippery<br><color=#FFCD68>and dangerous.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364162
+    m_Localized: Worth more<br><color=#FFCD68>than a fine fish.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364163
+    m_Localized: The monster<br><color=#FFCD68>of the lake.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495503499264
+    m_Localized: Plant your<br><color=#FFCD68>seeds here.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859392
+    m_Localized: Plant it to<br><color=#FFCD68>grow corn.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859393
+    m_Localized: Feed it to<br><color=#FFCD68>the hen.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859394
+    m_Localized: Plant it to<br><color=#FFCD68>grow wheat.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859395
+    m_Localized: For the cow<br><color=#FFCD68>or the mill.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973822365696
+    m_Localized: Cook it for<br><color=#FFCD68>an omelet.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531520
+    m_Localized: Cook eggs,<br><color=#FFCD68>corn or meat.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531521
+    m_Localized: Made with<br><color=#FFCD68>an egg.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531522
+    m_Localized: Made from<br><color=#FFCD68>corn.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531523
+    m_Localized: Made from<br><color=#FFCD68>milk.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661008080896
+    m_Localized: Two make<br><color=#FFCD68>a blueprint.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441024
+    m_Localized: Combine with<br><color=#FFCD68>resources.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441025
+    m_Localized: Turns milk<br><color=#FFCD68>into cheese.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441026
+    m_Localized: Get seeds<br><color=#FFCD68>from crops.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441027
+    m_Localized: Plant it to<br><color=#FFCD68>grow flowers.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441028
+    m_Localized: Use it to fish<br><color=#FFCD68>in the lake.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441029
+    m_Localized: Scales of<br><color=#FFCD68>many colors.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441030
+    m_Localized: A fish in<br><color=#FFCD68>armor.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441031
+    m_Localized: Combine two<br><color=#FFCD68>for medicine.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441032
+    m_Localized: Heals cows<br><color=#FFCD68>and hens.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187571548160
+    m_Localized: Mill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908288
+    m_Localized: Grinds each wheat card into one bag of flour.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908289
+    m_Localized: Grinds wheat<br><color=#FFCD68>into flour.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908290
+    m_Localized: Flour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908291
+    m_Localized: Bake bread in an oven or place on a blueprint to build one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908292
+    m_Localized: Bake it into<br><color=#FFCD68>bread.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908293
+    m_Localized: Oven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908294
+    m_Localized: Bakes one loaf of bread per bag of flour.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908295
+    m_Localized: Turns flour<br><color=#FFCD68>into bread.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908296
+    m_Localized: Bread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908297
+    m_Localized: A golden loaf, fresh from the oven.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908298
+    m_Localized: Fresh from<br><color=#FFCD68>the oven.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981013995520
+    m_Localized: Where families<br><color=#FFCD68>grow.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744256
+    m_Localized: A tender<br><color=#FFCD68>steak.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744257
+    m_Localized: Turns a cow<br><color=#FFCD68>into meat.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744258
+    m_Localized: Still worth<br><color=#FFCD68>one coin.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744259
+    m_Localized: Burger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744260
+    m_Localized: Cook meat in the kitchen to make a burger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744261
+    m_Localized: Made with<br><color=#FFCD68>meat.</color>
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,23 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BotonContinuar : MonoBehaviour
 {
-   
-    // Start is called before the first frame update
-    void Start()
+    void OnEnable()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-       if(PlayerPrefs.HasKey("PrimerArranque"))
-        {
-        gameObject.GetComponent<Button>().interactable=true;
-        }
+        string path = Path.Combine(Application.persistentDataPath, "saveData.json");
+        GetComponent<Button>().interactable = File.Exists(path) || File.Exists(path + ".bak");
     }
 }

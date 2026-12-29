@@ -1,125 +1,219 @@
-﻿using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class DragAndDropController : MonoBehaviour
 {
     private Camera cam;
     private GameObject selectedObject;
-    private float distanceToObject;
-    private float fixedY = 0.2f;
-    public float stackOffset = 0.2f; // Altura entre objetos apilados
+    private static DragAndDropController owner;
+    private static readonly Plane DragPlane = new Plane(Vector3.up, Vector3.up * 0.2f);
+    private Vector3 grabOffset, origin;
+    private Transform originParent;
+    private int originIndex;
+    private bool moved;
+    private float lastClick = float.NegativeInfinity;
+    public float stackOffset = 0.2f;
     public bool agarrada = false;
     public int valorCarta;
-    //public GameObject Moneda;
     private TextMeshProUGUI monedas;
+    private bool pushing;
+    private Vector3 pushTarget;
+
+    public void PushAside(Vector3 source, float distance, float duration)
+    {
+        if (agarrada) return;
+        // A rapid purchase adds to the previous destination, even on the same frame.
+        var start = pushing ? pushTarget : transform.position;
+        var direction = start - source;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) direction = Vector3.right;
+        StopPush();
+        pushTarget = start + direction.normalized * distance;
+        pushing = true;
+        LeanTween.move(gameObject, pushTarget, duration).setIgnoreTimeScale(true)
+            .setOnComplete(() => pushing = false);
+    }
+
+    private void StopPush()
+    {
+        if (!pushing) return;
+        LeanTween.cancel(gameObject, false, TweenAction.MOVE);
+        pushing = false;
+    }
+
     void Start()
     {
         cam = Camera.main;
-        GameObject monedasOBJ = GameObject.Find("NumMonedas");
-        monedas = monedasOBJ.GetComponent<TextMeshProUGUI>();
+        var day = DayCycleManager.Instance;
+        monedas = day ? day.monedasActuales : GameObject.Find("NumMonedas")?.GetComponent<TextMeshProUGUI>();
     }
 
-    void Update()
+    private void Update()
     {
-        if (Input.GetMouseButtonDown(0)) // Click izquierdo
+        if (!owner && Input.GetMouseButtonDown(0) && !GameManager.PointerBlocked)
+            TryGrab(cam.ScreenPointToRay(Input.mousePosition));
+
+        if (!agarrada) return;
+        bool released = Input.GetMouseButtonUp(0);
+        if (GameManager.BoardBlocked || (!released && !Input.GetMouseButton(0)) ||
+            (released && GameManager.PointerBlocked))
         {
-            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-            // Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 1f);
-            if (Physics.Raycast(ray, out hit))
+            CancelDrag();
+            return;
+        }
+        // Sample the pointer on mouse-up too, even if the last frame was skipped.
+        MoveTo(cam.ScreenPointToRay(Input.mousePosition));
+        if (released) Drop();
+    }
+
+    private void TryGrab(Ray ray)
+    {
+        if (owner || GameManager.PointerBlocked || !DragPlane.Raycast(ray, out float distance)) return;
+        if (!Physics.Raycast(ray, out var hit) || hit.collider.gameObject != gameObject) return;
+        if (!CompareTag("Draggable") && !CompareTag("Sobre")) return;
+        StopPush();
+        BoardEffects.FinishReveal(transform);
+        selectedObject = gameObject;
+        owner = this;
+        origin = transform.position;
+        originParent = transform.parent;
+        originIndex = transform.GetSiblingIndex();
+        grabOffset = origin - ray.GetPoint(distance);
+        grabOffset.y = 0f;
+        moved = false;
+        agarrada = true;
+        AudioManager.TryPlaySFX("Coger");
+    }
+
+    private void MoveTo(Ray ray)
+    {
+        if (!agarrada || !DragPlane.Raycast(ray, out float distance)) return;
+        var point = ray.GetPoint(distance) + grabOffset;
+        if (!moved)
+        {
+            var displacement = point - origin;
+            displacement.y = 0f;
+            if (displacement.sqrMagnitude < 0.0025f) return;
+            moved = true;
+            lastClick = float.NegativeInfinity;
+            transform.SetParent(null, true);
+            BoardEffects.ShowHints(transform);
+        }
+        transform.position = point;
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) CancelDrag();
+    }
+
+    private void OnDisable()
+    {
+        StopPush();
+        if (owner == this) { BoardEffects.ClearHints(); owner = null; }
+        agarrada = false;
+        selectedObject = null;
+        lastClick = float.NegativeInfinity;
+    }
+
+    public static void CancelCurrent()
+    {
+        if (owner) owner.CancelDrag();
+    }
+
+    private void CancelDrag()
+    {
+        if (!agarrada) return;
+        if (moved)
+        {
+            transform.SetParent(originParent, true);
+            transform.SetSiblingIndex(originIndex);
+            transform.position = origin;
+        }
+        lastClick = float.NegativeInfinity;
+        Release();
+    }
+
+    private void Release()
+    {
+        BoardEffects.ClearHints();
+        owner = null;
+        agarrada = false;
+        selectedObject = null;
+        originParent = null;
+        Physics.SyncTransforms();
+    }
+
+    private void Drop()
+    {
+        if (!agarrada) return;
+        if (!moved)
+        {
+            Release();
+            if (CompareTag("Sobre"))
             {
-                if (hit.collider.CompareTag("Draggable") || hit.collider.CompareTag("Sobre"))
-                {
-
-                    selectedObject = hit.collider.gameObject;
-                    if (selectedObject.GetComponent<DragAndDropController>() != null)
-                    {
-                        
-                        selectedObject.GetComponent<DragAndDropController>().agarrada = true;
-                        AudioManager.Instance.PlaySFX("Coger");
-                    }
-                    distanceToObject = Vector3.Distance(cam.transform.position, selectedObject.transform.position);
-                }
-
+                float interval = Time.unscaledTime - lastClick;
+                lastClick = Time.unscaledTime;
+                if (TryGetComponent(out SobreDeCartas pack) && interval < pack.tiempoEntreClicks)
+                    pack.Open();
+                else if (TryGetComponent(out SobreInicioOff starter) && interval < starter.tiempoEntreClicks)
+                    starter.Open();
             }
+            return;
         }
-
-        if (Input.GetMouseButton(0) && selectedObject != null && selectedObject.GetComponent<DragAndDropController>()!=null && selectedObject.GetComponent<DragAndDropController>().agarrada)
-        {
-            selectedObject.transform.SetParent(null);
-            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-            Vector3 point = ray.GetPoint(distanceToObject);
-            point.y = fixedY; // mantener a altura fija mientras arrastras
-            selectedObject.transform.position = point;
-        }
-
-        if (Input.GetMouseButtonUp(0) && selectedObject != null && agarrada)
-        {
-            Vector3 point = gameObject.transform.position;
-            TryStack(selectedObject);
-            point.y = -0.8450004f;
-            selectedObject.transform.position = point;
-            //Agarre y seleccion
-            selectedObject.GetComponent<DragAndDropController>().agarrada = false;
-            AudioManager.Instance.PlaySFX("Dejar");
-            selectedObject = null;
-        }
+        Physics.SyncTransforms();
+        Vector3 point = transform.position;
+        TryStack(selectedObject);
+        point.y = -0.8450004f;
+        transform.position = point;
+        Release();
+        AudioManager.TryPlaySFX("Dejar");
     }
 
     void TryStack(GameObject droppedObject)
     {
-
-
-        Ray downRay = new Ray(droppedObject.transform.position + Vector3.down * 0.1f, Vector3.down); // Rayo apuntando hacia abajo
-        //Debug.DrawRay(downRay.origin, downRay.direction * 1f, Color.green, 2f);
-        // Usar un alcance mayor (1f o el valor que mejor te funcione)
-        if (Physics.Raycast(downRay, out RaycastHit hit, 1f)) // Alcance del Raycast de 1 metro (ajustable)
+        // Start above the queue so even a high stack cannot hide its root.
+        var candidates = Physics.RaycastAll(droppedObject.transform.position + Vector3.up * 10f, Vector3.down, 20f)
+            .Where(h => !h.collider.transform.IsChildOf(droppedObject.transform) &&
+                (h.collider.CompareTag("Draggable") || h.collider.CompareTag("Mercado")))
+            .OrderBy(h => h.distance).ToArray();
+        if (candidates.Length > 0)
         {
-            // Asegurarse de que el objeto que está debajo tiene la etiqueta "Draggable"
+            RaycastHit hit = candidates[0];
             if (hit.collider.CompareTag("Draggable"))
             {
-                if (hit.collider.gameObject.transform.parent == null)
-                {
-
-
-                    selectedObject.transform.SetParent(hit.collider.gameObject.transform);
-
-                }
-                else
-                {
-
-                    selectedObject.transform.SetParent(hit.collider.gameObject.transform.parent);
-                }
+                Transform target = CardStackQueue.Root(hit.collider.transform);
+                if (target == droppedObject.transform || target.IsChildOf(droppedObject.transform)) return;
+                droppedObject.transform.SetParent(target, true);
+                CardStackQueue.Flatten(target);
             }
 
             //Metodo correcto
             if (hit.collider.CompareTag("Mercado"))
             {
 
-                List<Transform> allObjectsToSell = GetAllDescendantsBreadthFirst(transform);
-                allObjectsToSell.Add(transform); // Añade el objeto padre al final
+                List<Transform> allObjectsToSell = GetAllDescendantsBreadthFirst(droppedObject.transform);
+                allObjectsToSell.Add(droppedObject.transform); // Añade el objeto padre al final
 
+                int amount = 0, sales = 0;
                 foreach (Transform obj in allObjectsToSell)
                 {
                     DragAndDropController dac = obj.GetComponent<DragAndDropController>();
                     if (dac != null && dac.valorCarta > -1)
                     {
-                        int valor_actual = int.Parse(monedas.text.ToString()) + dac.valorCarta;
-                        monedas.text = valor_actual.ToString();
+                        amount += dac.valorCarta;
+                        if (dac.CompareTag("Draggable")) sales += dac.valorCarta;
                     }
                     Destroy(obj.gameObject);
                 }
-                //animacion
-                LeanTween.scale(monedas.gameObject, Vector3.one * 1.2f, 0.15f).setEaseOutBack().setOnComplete(() =>
-                {
-                    LeanTween.scale(monedas.gameObject, Vector3.one, 0.15f).setEaseInBack();
-                });
+                monedas.text = (int.Parse(monedas.text) + amount).ToString();
+                if (PackProgress.Instance) PackProgress.Instance.Credit(sales);
+                BoardEffects.Sale(droppedObject,hit.collider.transform,amount);
+                ComprarSobre.PulseMoney(monedas);
                 //sonido
-                AudioManager.Instance.PlaySFX("Dinero");
+                AudioManager.TryPlaySFX("Dinero");
             }
 
         }

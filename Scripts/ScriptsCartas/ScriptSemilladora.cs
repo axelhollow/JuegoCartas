@@ -31,177 +31,97 @@ public class Procesosmultiples : MonoBehaviour
         numHijos = transform.childCount;
     }
 
-    // Update is called once per frame
-    void Update()
+    private GameObject ResultFor(CardEnum type)
     {
-        if(numHijos<1)numHijos = 1;
-
-        if (transform.childCount > numHijos && fabricando == false)
-        {
-            fusionCoroutine = StartCoroutine("procesarHijos");
-        }
-        if(transform.childCount < numHijos && fabricando==true) 
-        {
-            CancelarFusion();
-        }
-        
+        int index = type == CardEnum.Maiz ? 0 : type == CardEnum.Heno ? 1 :
+            type == CardEnum.Panacea ? 2 : type == CardEnum.Flor ? 3 : -1;
+        return index >= 0 && index < lista_resultados.Count ? lista_resultados[index] : null;
     }
 
+    private GameObject activeInput;
+    public GameObject ActiveInput => activeInput;
+    public bool Accepts(CartasJson card) => card && ListaObjetosAceptados.Contains(card.cartaEnum) && ResultFor(card.cartaEnum) != null;
 
+    public void Resume(GameObject input, float progress)
+    {
+        if (!input.TryGetComponent(out CartasJson card) || !Accepts(card)) return;
+        activeInput = input;
+        elapsed = progress;
+        fusionCoroutine = StartCoroutine(procesarHijos());
+    }
+
+    void Update()
+    {
+        var fusion = GetComponent<CartasJson>();
+        if ((transform.parent != null && transform.parent.GetComponent<CartasJson>() != null) ||
+            (fusion != null && fusion.hijo != null))
+        {
+            if (fabricando) CancelarFusion();
+            return;
+        }
+        CardStackQueue.Flatten(transform);
+        numHijos = transform.childCount;
+        if (fabricando)
+        {
+            if (!CardStackQueue.IsAvailable(activeInput, transform)) CancelarFusion();
+            else return;
+        }
+        cartasAProcesar.Clear();
+        foreach (Transform child in transform)
+        {
+            var card = child.GetComponent<CartasJson>();
+            if (card != null && CardStackQueue.IsAvailable(child.gameObject, transform) && Accepts(card))
+                cartasAProcesar.Add(child.gameObject);
+        }
+        if (cartasAProcesar.Count == 0) return;
+        Resume(cartasAProcesar[0],0f);
+    }
 
     IEnumerator procesarHijos()
     {
         fabricando = true;
-
-        // Guardamos una copia de los hijos originales antes de modificar la jerarquia
-        List<Transform> hijosOriginales = new List<Transform>();
-        foreach (Transform hijo in transform)
+        GameObject input = activeInput;
+        objetivo_actual = input.GetComponent<CartasJson>().cartaEnum.ToString();
+        GameObject output = ResultFor(input.GetComponent<CartasJson>().cartaEnum);
+        if (output == null) { ResetWork(); yield break; }
+        if (slider != null) { slider.value = 0; slider.gameObject.SetActive(true); BoardEffects.Track(transform,slider); }
+        // Seed makers produce two cards per input; charge the input only once.
+        float workTime = Mathf.Max(0.01f, duration) * 2;
+        while (elapsed < workTime || GameManager.EstaPausado)
         {
-            hijosOriginales.Add(hijo);
+            if (fusionCancelada || !CardStackQueue.IsAvailable(input, transform))
+            { ResetWork(); yield break; }
+            if (!GameManager.EstaPausado) elapsed += Time.deltaTime;
+            if (slider != null) slider.value = Mathf.Clamp01(elapsed / workTime);
+            yield return null;
         }
-
-        foreach (Transform hijo in hijosOriginales)
-        {
-            // Hijo correcto
-            if (hijo.GetComponent<CartasJson>() != null)
-            {
-                if (ListaObjetosAceptados.Contains(hijo.GetComponent<CartasJson>().cartaEnum))
-                {
-                    objetivo_actual=hijo.GetComponent<CartasJson>().cartaEnum.ToString();
-                    Queue<(Transform nodo, int nivel)> cola = new Queue<(Transform, int)>();
-                    cola.Enqueue((hijo, 0));
-                    cartasAProcesar.Insert(0, hijo.gameObject);
-
-                    while (cola.Count > 0)
-                    {
-                        var (actual, nivel) = cola.Dequeue();
-
-                        if (nivel > profundidadMaxima)
-                            continue;
-
-                        // Copia temporal de hijos para evitar problemas al cambiar jerarquia
-                        List<Transform> nietos = new List<Transform>();
-                        foreach (Transform n in actual)
-                        {
-                            nietos.Add(n);
-                        }
-
-                        foreach (Transform nieto in nietos)
-                        {
-                            if (nieto.TryGetComponent<CartasJson>(out CartasJson carta))
-                            {
-                                if (ListaObjetosAceptados.Contains(carta.cartaEnum))
-                                {
-                                    cartasAProcesar.Insert(0, nieto.gameObject);
-                                    nieto.gameObject.transform.SetParent(transform);
-                                }
-                            }
-
-                            if (nieto.childCount > 0 && nivel < profundidadMaxima)
-                            {
-                                cola.Enqueue((nieto, nivel + 1));
-                            }
-                        }
-                    }
-                    numHijos = transform.childCount;
-                }
-            }
-
-            
-
-
-                foreach (GameObject item in cartasAProcesar)
-                {
-                    for(int i=0;i<2;i++)
-                    {
-
-                        elapsed = 0;
-
-                        slider.gameObject.SetActive(true);
-
-                        while (elapsed < duration && fabricando)
-                        {
-
-                            if (GameManager.EstaPausado != true)
-                            {
-                                elapsed += Time.deltaTime;
-                                slider.value = Mathf.Clamp01(elapsed / duration);
-                            
-                            }
-                            yield return null;
-                        }
-
-                        slider.value = 0;
-                        elapsed = 0;
-
-                        //Instanciamos la leche
-                        GameObject leche=new();
-                        if(objetivo_actual=="Maiz")leche = Instantiate(lista_resultados[0]);
-                        if(objetivo_actual=="Heno")leche = Instantiate(lista_resultados[1]);
-                        if(objetivo_actual=="Panacea")leche = Instantiate(lista_resultados[2]);
-                        if(objetivo_actual=="Flor")leche = Instantiate(lista_resultados[3]);
-                        
-                        AudioManager.Instance.PlaySFX("Listo");
-                        Vector3 direccion = Vector3.down;
-                            RaycastHit hit;
-                            
-                            leche.transform.position = transform.position + Vector3.up * 1f;
-                            leche.transform.position = leche.transform.position + Vector3.right * 2f;
-                            Vector3 origen = leche.transform.position;
-                            Debug.DrawRay(origen, direccion * 5, Color.red, 2f);
-                            if (Physics.Raycast(origen, Vector3.down, out hit, 5f))
-                            {
-
-                                if (hit.collider.GetComponent<CartasJson>() != null)
-                                {
-                                    Debug.Log("Carta v�lida detectada debajo del hijo.");
-                                    leche.transform.SetParent(hit.collider.transform);
-                                }
-                                else
-                                {
-                                    Debug.Log("No es una carta");
-                                }
-                            }
-                            else
-                            {
-                                Debug.Log("No se detect� nada debajo del hijo.");
-                            }
-                            leche.transform.position = leche.transform.position + Vector3.down * 1f;
-                            gameObject.GetComponent<BoxCollider>().enabled=false;   
-                            item.SetActive(false);    
-         
-                        }
-                                    
-                numHijos--;
-                Destroy(item);    
-                gameObject.GetComponent<BoxCollider>().enabled=true;  
-
-                    }
-
-        }
-        
-        cartasAProcesar.Clear();
-        fabricando = false;
+        CardStackQueue.Flatten(transform);
+        BoardEffects.Consume(input,transform.position);
+        input.transform.SetParent(null, true);
+        for (int i = 0; i < 2; i++) CardStackQueue.Produce(output, transform);
+        FusionRecipes.Complete(gameObject, input, output);
+        Destroy(input);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX("Listo");
+        ResetWork();
     }
 
+    private void ResetWork()
+    {
+        fabricando = false;
+        activeInput = null;
+        elapsed = 0;
+        fusionCoroutine = null;
+        fusionCancelada = false;
+        cartasAProcesar.Clear();
+        cartasEnFusion.Clear();
+        if (slider != null) { slider.value = 0; slider.gameObject.SetActive(false); }
+    }
 
     public void CancelarFusion()
     {
-        fabricando=false;
-        // Detener la coroutine si est� en ejecuci�n
-        if (fusionCoroutine != null)
-        {
-            StopCoroutine(fusionCoroutine);
-            fusionCoroutine = null;
-        }
-
-        // Obtener los sliders activos
-        slider.value = 0;
-        slider.gameObject.SetActive(false);
-        cartasEnFusion.Remove(gameObject);
-        fusionCancelada = false;
-        cartasAProcesar.Clear();
-        numHijos = 1; 
+        if (fusionCoroutine != null) StopCoroutine(fusionCoroutine);
+        ResetWork();
     }
-}
 
+    private void OnDisable() { CancelarFusion(); }
+}

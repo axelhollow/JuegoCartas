@@ -1,12 +1,13 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System;
 
-[System.Serializable]
+[Serializable]
 public class JsonCarta
 {
     public string prefabName;
-    public float posX;
-    public float posY;
-    public float posZ;
+    public float posX, posY, posZ;
+    // One-based indices into listaCartas. Zero means no relationship (including old saves).
+    public int parent, input, mate;
+    public bool sick;
+    public string process, result;
+    public float elapsed;
 }

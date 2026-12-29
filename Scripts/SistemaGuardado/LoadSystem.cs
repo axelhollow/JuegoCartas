@@ -38,136 +38,59 @@ public GameObject hover_detector;
     }
     public void Load()
     {
-        string path = Application.persistentDataPath + "/" + saveFileName;
-    print(path);
-    #region partida nueva
-        
-  
-    //PARTIDA NUEVA
-        if (!File.Exists(path))
+        var clock = DayCycleManager.Instance;
+        string path = Path.Combine(Application.persistentDataPath, saveFileName);
+        if (!File.Exists(path) && !File.Exists(path+".bak"))
         {
-
-            //Datos en escena y player prefab
-            //Debug.LogWarning("Iniciando partida nueva.");
-            EliminarObjetosExistentes();
+            ClearBoard();
+            PackProgress.Instance.Restore(prefabs,0);
             monedas.text="10";
-            diaNumero.text="1";
-            barraDiaValor.value=0f;
-            textoEstacion.text="Primavera";
-
-            string hex = "#" + ColorUtility.ToHtmlStringRGBA(ColorEstacion.color);
-            PlayerPrefs.SetString("ColorEstacion", hex);
-            PlayerPrefs.SetString("Monedas", "0");
-            PlayerPrefs.SetString("NumDia", "1");
-            PlayerPrefs.SetFloat("DiaBarra", 0f);
-            PlayerPrefs.SetString("Estacion","Primavera");
-
-
-
-            PlayerPrefs.Save();
-
-            //Datos de misiones y estaciones (reseteo)
-            DayCycleManager hijo = GetComponentInChildren<DayCycleManager>();
-            hijo.ReseteDeMisionesYEstaciones();
-            hijo. textoEstacion.GetComponent<TextMeshProUGUI>().text ="Primavera";
-            Color color;
-            ColorUtility.TryParseHtmlString("#8EE68E", out color);
-            hijo. EstacionFill.GetComponent<Image>().color=color;
-            PlayerPrefs.SetString("Estacion","Primavera");
-            PlayerPrefs.SetString("ColorEstacion","#8EE68E");
-            PlayerPrefs.SetString("DiaEstacion","1");
-            PlayerPrefs.SetString("EstacionActual","1");
-            hijo.estacionActual=1;
-            hijo.diaEstacion=1;
-            Vector3 centroPantalla = new Vector3(2.27f, 0, 0f);
-            Instantiate(sobrePartidaNueva, centroPantalla, Quaternion.identity);
-
-
-
-        #region tutorial
-        //El tiempo debe permanecer en pausa para que el tutorial no te haga perder el juego
-        Time.timeScale=0;
-                    panel_1_Tutorial.gameObject.SetActive(true);
-        #endregion
-
-
-                        return;
-
+            clock.RestoreClock(1,0,1,1);
+            GameManager.SetBoardSpeed(0);
+            var starter=Instantiate(sobrePartidaNueva,new Vector3(2.27f,-.845f,0),Quaternion.identity);
+            BoardEffects.Arrive(starter,starter.transform.position);
+            panel_1_Tutorial.SetActive(true);
+            return;
         }
-      #endregion
 
-      #region Cargar Partida
-
-        // 1. Leer JSON
-        string json = File.ReadAllText(path);
-
-        // 2. Convertir JSON a objetos
-        SaveData data = JsonUtility.FromJson<SaveData>(json);
-
-        // 3. Limpiar escena si es necesario
-        EliminarObjetosExistentes();
-
-        // 4. Instanciar los objetos desde los datos guardados
-        foreach (JsonCarta objData in data.listaCartas)
+        var catalog=new Dictionary<string,GameObject>();
+        foreach(var prefab in prefabs) if(prefab) catalog[prefab.name]=prefab;
+        SaveData data;
+        try { data=SaveData.Read(path,catalog); }
+        catch (System.Exception first)
         {
-            GameObject prefab = prefabs.Find(p => p.name == objData.prefabName);
-
-            if (prefab != null)
+            Debug.LogWarning("CardFarm: " + first.Message);
+            try
             {
-                Vector3 position = new Vector3(objData.posX, objData.posY, objData.posZ);
-                GameObject newObj = Instantiate(prefab, position, Quaternion.identity);
+                data=SaveData.Read(path+".bak",catalog);
+                if (File.Exists(path)) File.Copy(path,path+".damaged",true);
+                File.Copy(path+".bak",path,true);
             }
-            else
+            catch (System.Exception e)
             {
-                Debug.LogWarning("Prefab no encontrado: " + objData.prefabName);
+                Debug.LogError("CardFarm: archivo no recuperable, se conserva la partida. " + e.Message);
+                UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+                return;
             }
         }
-        
-
-        mercado.SetActive(true);
-        packsemillas1.gameObject.SetActive(true);
-        packsemillas2.gameObject.SetActive(true);
-        packsemillas3.gameObject.SetActive(true);
-        packsemillas4.gameObject.SetActive(true);
-        hover_detector.gameObject.SetActive(true);
-
-        //PlayerPref
-        DayCycleManager hijo_AUX = GetComponentInChildren<DayCycleManager>();
-        hijo_AUX. textoEstacion.GetComponent<TextMeshProUGUI>().text =PlayerPrefs.GetString("Estacion","0");
-        Color color_aux;
-        ColorUtility.TryParseHtmlString(PlayerPrefs.GetString("ColorEstacion"), out color_aux);
-        hijo_AUX. EstacionFill.GetComponent<Image>().color=ParseRGBA(color_aux.ToString());
-        monedas.text=PlayerPrefs.GetString("Monedas","0");
-        diaNumero.text= PlayerPrefs.GetString("NumDia","1"); 
-        hijo_AUX.diaEstacion= PlayerPrefs.GetInt("DiaEstacion",1);
-        hijo_AUX.estacionActual= PlayerPrefs.GetInt("EstacionActual", 1);
-        Debug.Log("Carga completada.");
-        #endregion
+        ClearBoard();
+        panel_1_Tutorial.SetActive(false);
+        PackProgress.Instance.Restore(prefabs,data.lifetimeSales);
+        monedas.text=data.coins.ToString();
+        clock.RestoreClock(data.day,data.dayElapsed,data.season,data.seasonDay);
+        data.Restore(catalog);
+        foreach (var item in new[]{mercado,packsemillas1,packsemillas2,packsemillas3,packsemillas4,hover_detector})
+            if (item) item.SetActive(true);
     }
 
-      Color ParseRGBA(string texto)
+    private void ClearBoard()
     {
-        // Quita "RGBA(" y ")"
-        texto = texto.Replace("RGBA(", "").Replace(")", "");
-
-        string[] valores = texto.Split(',');
-
-        float r = float.Parse(valores[0], CultureInfo.InvariantCulture);
-        float g = float.Parse(valores[1], CultureInfo.InvariantCulture);
-        float b = float.Parse(valores[2], CultureInfo.InvariantCulture);
-        float a = float.Parse(valores[3], CultureInfo.InvariantCulture);
-
-        return new Color(r, g, b, a);
+        foreach (var tag in new[]{"Draggable","Sobre"})
+            foreach (var obj in GameObject.FindGameObjectsWithTag(tag))
+            {
+                if (obj.transform.parent && obj.transform.parent.GetComponent<DragAndDropController>()) continue;
+                obj.SetActive(false);
+                Destroy(obj);
+            }
     }
-
-    private void EliminarObjetosExistentes()
-    {
-        // Opcional: elimina objetos con esas etiquetas antes de cargar
-        GameObject[] draggable = GameObject.FindGameObjectsWithTag("Draggable");
-        GameObject[] sobres = GameObject.FindGameObjectsWithTag("Sobre");
-
-        foreach (GameObject obj in draggable) Destroy(obj);
-        foreach (GameObject obj in sobres) Destroy(obj);
-    }
-
 }

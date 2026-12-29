@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -20,73 +19,54 @@ public class ComprarSobre : MonoBehaviour
     public GameObject particulaDestruccionPrefab;
 
 
-    private void Start()
-    {
-        cantidadMonedas = int.Parse(monedas.text);
-    }
     void OnMouseDown()
     {
-        if (TryCompra()==true) 
+        if (GameManager.PointerBlocked || !TryCompra()) return;
+        restarDinero();
+        ClearSpawnArea();
+        AudioManager.TryPlaySFX("Dinero");
+        PulseMoney(monedas);
+        GenerarParticula(posicion);
+        var pack = Instantiate(SobrePrefab, posicion, SobrePrefab.transform.rotation);
+        BoardEffects.Arrive(pack, posicion);
+    }
+
+    private void ClearSpawnArea()
+    {
+        Physics.SyncTransforms();
+        var seen = new HashSet<Transform>();
+        foreach (var col in Physics.OverlapSphere(posicion, Mathf.Max(0.5f, radioDeteccion)))
         {
-            //cobramos el coste
-            restarDinero();
-
-            // Empujar si hay un SOBRE en el lugar exacto
-            Collider[] objetosEnPosicion = Physics.OverlapSphere(posicion, 0.5f);
-            foreach (Collider col in objetosEnPosicion)
-            {
-                if (col.CompareTag("Sobre"))
-                {
-                    Vector3 direccionEmpuje = (col.transform.position - posicion).normalized;
-                    if (direccionEmpuje == Vector3.zero) direccionEmpuje = Vector3.right;
-                    StartCoroutine(EmpujarSuave(col.transform, direccionEmpuje * distanciaEmpuje, duracionEmpuje));
-                }
-            }
-
-            // Empujar si hay un DRAGGABLE justo en la posición
-            foreach (Collider col in objetosEnPosicion)
-            {
-                if (col.CompareTag("Draggable"))
-                {
-                    Vector3 direccionEmpuje = (col.transform.position - posicion).normalized;
-                    if (direccionEmpuje == Vector3.zero) direccionEmpuje = Vector3.right;
-                    StartCoroutine(EmpujarSuave(col.transform, direccionEmpuje * distanciaEmpuje, duracionEmpuje));
-                }
-            }
-
-            // Instanciar el objeto en la posición deseada
-            AudioManager.Instance.PlaySFX("Dinero");
-
-            LeanTween.scale(monedas.gameObject, Vector3.one * 1.2f, 0.15f).setEaseOutBack().setOnComplete(() =>
-            {
-                LeanTween.scale(monedas.gameObject, Vector3.one, 0.15f).setEaseInBack();
-            });
-
-            GenerarParticula(posicion);
-            var sobre = Instantiate(SobrePrefab);
-            sobre.transform.position = posicion;
-
-
-            // Empujar objetos DRAGGABLE cercanos (como antes)
-            Collider[] objetosCercanos = Physics.OverlapSphere(posicion, radioDeteccion);
-            foreach (Collider col in objetosCercanos)
-            {
-                if (col.CompareTag("Draggable") && col.gameObject != sobre)
-                {
-                    Vector3 direccionEmpuje = (col.transform.position - posicion).normalized;
-                    StartCoroutine(EmpujarSuave(col.transform, direccionEmpuje * distanciaEmpuje, duracionEmpuje));
-                }
-            }
+            if (!col.CompareTag("Sobre") && !col.CompareTag("Draggable")) continue;
+            var root = CardStackQueue.Root(col.transform);
+            if (!root.TryGetComponent(out DragAndDropController drag) || drag.agarrada || !seen.Add(root)) continue;
+            drag.PushAside(posicion, distanciaEmpuje, duracionEmpuje);
         }
     }
+
+    public static void PulseMoney(TextMeshProUGUI label)
+    {
+        LeanTween.cancel(label.gameObject, false, TweenAction.SCALE);
+        LeanTween.scale(label.gameObject, Vector3.one * 1.2f, 0.15f)
+            .setIgnoreTimeScale(true).setEaseOutBack().setOnComplete(() =>
+            {
+                if (label) LeanTween.scale(label.gameObject, Vector3.one, 0.15f)
+                    .setIgnoreTimeScale(true).setEaseInBack();
+            });
+    }
+
     void GenerarParticula(Vector3 posicion)
     {
-        if (particulaDestruccionPrefab != null)
+        if (!particulaDestruccionPrefab) return;
+        var effect = Instantiate(particulaDestruccionPrefab, posicion, Quaternion.identity);
+        foreach (var particles in effect.GetComponentsInChildren<ParticleSystem>(true))
         {
-            var instancia = Instantiate(particulaDestruccionPrefab, posicion, Quaternion.identity);
-            Destroy(instancia, 2f);
+            var main = particles.main;
+            main.useUnscaledTime = true;
         }
+        LeanTween.delayedCall(effect, 2f, () => Destroy(effect)).setIgnoreTimeScale(true);
     }
+
     public void restarDinero() 
     {
         cantidadMonedas=cantidadMonedas-costeSobre;
@@ -103,25 +83,11 @@ public class ComprarSobre : MonoBehaviour
         else 
         {
             print("FALSE");
-            AudioManager.Instance.PlaySFX("Error");
+            AudioManager.TryPlaySFX("Error");
             return false;
         }
      
 
     }
 
-    IEnumerator EmpujarSuave(Transform objeto, Vector3 desplazamiento, float duracion)
-    {
-        Vector3 posicionInicial = objeto.position;
-        Vector3 posicionObjetivo = posicionInicial + desplazamiento;
-
-        float tiempo = 0f;
-        while (tiempo < duracion)
-        {
-            objeto.position = Vector3.Lerp(posicionInicial, posicionObjetivo, tiempo / duracion);
-            tiempo += Time.deltaTime;
-            yield return null;
-        }
-        objeto.position = posicionObjetivo;
-    }
 }

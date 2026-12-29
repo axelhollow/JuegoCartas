@@ -1,0 +1,655 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Card Data_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 24a8448ec54331440b790fe58e034bb3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887910400
+    m_Localized: Biene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881920
+    m_Localized: "Verwandelt Bl\xFCtenpollen in s\xFC\xDFen Honig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881921
+    m_Localized: Aal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881922
+    m_Localized: "Schleimig und gef\xE4hrlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881923
+    m_Localized: "M\xFCll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881924
+    m_Localized: "Verkaufe den M\xFCll f\xFCr eine M\xFCnze auf dem Markt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881925
+    m_Localized: Bauplan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881926
+    m_Localized: "Ein allgemeiner Bauplan f\xFCr alles, was du dir vorstellen kannst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881927
+    m_Localized: Angelrute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881928
+    m_Localized: Benutze sie, um etwas zu fangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881929
+    m_Localized: Fleisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881930
+    m_Localized: "In der K\xFCche wird daraus ein Burger, auf einem Bauplan eine
+      K\xFCche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881931
+    m_Localized: Karpfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881932
+    m_Localized: "Ein gew\xF6hnlicher Fisch, ziemlich fade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881933
+    m_Localized: "K\xE4serei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881934
+    m_Localized: "Der magische Ort, an dem K\xE4se entsteht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881935
+    m_Localized: "K\xFCche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881936
+    m_Localized: Verarbeite Ei, Mais oder Fleisch zu Omelett, Popcorn oder Burger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881937
+    m_Localized: Zuchtgehege
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881938
+    m_Localized: "Zwei gesunde K\xFChe oder H\xFChner bekommen ein Junges. Beide
+      Eltern bleiben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881939
+    m_Localized: "Zahnr\xE4der"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881940
+    m_Localized: Eins ist nutzlos, aber zwei ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881941
+    m_Localized: "St\xF6r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881942
+    m_Localized: "Ein besonderer Fang f\xFCr jeden Angler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881943
+    m_Localized: Ackerland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881944
+    m_Localized: "Fruchtbarer Boden zum S\xE4en und Anbauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881945
+    m_Localized: Blume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881946
+    m_Localized: "Eine sch\xF6ne Blume, ein Geschenk des Fr\xFChlings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881947
+    m_Localized: Henne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881948
+    m_Localized: "Gib ihr Mais f\xFCr Eier oder lege sie auf einen Bauplan f\xFCr
+      ein Zuchtgehege."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881949
+    m_Localized: Weizen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881950
+    m_Localized: "F\xFCttere die Kuh f\xFCr Milch oder mahle den Weizen zu Mehl."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881951
+    m_Localized: Ei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881952
+    m_Localized: "Lecker und reich an Eiwei\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881953
+    m_Localized: See
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881954
+    m_Localized: Ein See voller Fische und anderer Dinge ...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881955
+    m_Localized: Milch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881956
+    m_Localized: "Wei\xDFes Gold und Grundzutat f\xFCr K\xE4se"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881957
+    m_Localized: Mais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881958
+    m_Localized: "H\xFChner f\xFCttern oder Popcorn machen \u2013 beides ist eine
+      gute Wahl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881959
+    m_Localized: Schlachthaus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881960
+    m_Localized: "Macht aus einer Kuh Fleisch. F\xFCr den Bau brauchst du einen Bauplan
+      und eine Kuh."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881961
+    m_Localized: Medizin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881962
+    m_Localized: Heilt alle Arten von Tieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881963
+    m_Localized: Markt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881964
+    m_Localized: Ziehe eine Karte hierher, um sie zu verkaufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881965
+    m_Localized: Honig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881966
+    m_Localized: "S\xFC\xDF, nat\xFCrlich und wertvoll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881967
+    m_Localized: Ness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881968
+    m_Localized: "Das legend\xE4re Seeungeheuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881969
+    m_Localized: Popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881970
+    m_Localized: Ein leichter, knuspriger Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881971
+    m_Localized: Allheilmittel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881972
+    m_Localized: Eine Heilpflanze, die alles heilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881973
+    m_Localized: Honigwabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881974
+    m_Localized: "Verwandelt Bl\xFCtenpollen in Honig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881975
+    m_Localized: "K\xE4se"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881976
+    m_Localized: "K\xF6stlich und sehr wertvoll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881977
+    m_Localized: "Blumenstrau\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881978
+    m_Localized: "Ein sch\xF6ner Blumenstrau\xDF, der einen guten Preis erzielt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881979
+    m_Localized: Blumensamen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881980
+    m_Localized: Samen, aus denen Blumen wachsen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881981
+    m_Localized: Weizensamen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881982
+    m_Localized: "S\xE4e Weizen oder lege den Samen auf einen Bauplan f\xFCr eine
+      M\xFChle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881983
+    m_Localized: Maissamen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881984
+    m_Localized: "Samen, aus denen Mais w\xE4chst \u2013 lecker f\xFCr Tiere und
+      Menschen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881985
+    m_Localized: Saatguthersteller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881986
+    m_Localized: Verwandelt Ernte in Saatgut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881987
+    m_Localized: Tierpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881988
+    m_Localized: "Enth\xE4lt Tierkarten und passende Karten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881989
+    m_Localized: Saatgutpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881990
+    m_Localized: "Enth\xE4lt Saatgutkarten und passende Karten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881991
+    m_Localized: Produktionspaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881992
+    m_Localized: "Enth\xE4lt Produktionskarten und passende Karten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881993
+    m_Localized: Starterpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881994
+    m_Localized: "Enth\xE4lt einige Karten f\xFCr den Start deines Abenteuers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881995
+    m_Localized: Angelpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881996
+    m_Localized: "Enth\xE4lt Seen zum Angeln und alte Angelruten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881997
+    m_Localized: Ressourcenpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881998
+    m_Localized: Die Natur gibt dir alles, was du brauchst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908881999
+    m_Localized: Schatz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882000
+    m_Localized: Nicht so lecker wie Fisch, aber viel wertvoller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882001
+    m_Localized: Omelett
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882002
+    m_Localized: Ein luftiges Omelett aus einem frischen Ei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882003
+    m_Localized: Forelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882004
+    m_Localized: "Ein gew\xF6hnlicher, aber dennoch k\xF6stlicher Fisch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882005
+    m_Localized: Kuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908882006
+    m_Localized: "Wenn du sie gut f\xFCtterst, gibt sie Milch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446535790592
+    m_Localized: Saatgutpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345024
+    m_Localized: "Enth\xE4lt Saatkarten und zugeh\xF6rige Karten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345025
+    m_Localized: Hofpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345026
+    m_Localized: "Enth\xE4lt Tierkarten und zugeh\xF6rige Karten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345027
+    m_Localized: Ressourcenpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345028
+    m_Localized: "Enth\xE4lt grundlegende Ressourcenkarten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345029
+    m_Localized: Angelpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446569345030
+    m_Localized: "Enth\xE4lt Angelruten und Seen zum Angeln."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539328
+    m_Localized: Saatgutpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539329
+    m_Localized: "Enth\xE4lt Saatkarten und zugeh\xF6rige Karten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539330
+    m_Localized: Hofpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539331
+    m_Localized: "Enth\xE4lt Tierkarten und zugeh\xF6rige Karten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539332
+    m_Localized: Ressourcenpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539333
+    m_Localized: "Enth\xE4lt grundlegende Ressourcenkarten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539334
+    m_Localized: Angelpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16446573539335
+    m_Localized: "Enth\xE4lt Angelruten und Seen zum Angeln."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746570702848
+    m_Localized: "Gib ihr Weizen<br><color=#FFCD68>f\xFCr Milch.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062976
+    m_Localized: "Gib ihr Mais<br><color=#FFCD68>f\xFCr Eier.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22140746600062977
+    m_Localized: "Daraus wird<br><color=#FFCD68>K\xE4se.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894383898624
+    m_Localized: "Zwei Blumen,<br><color=#FFCD68>ein Strau\xDF.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258752
+    m_Localized: "Mit einer Blume<br><color=#FFCD68>gibt\u2019s Honig.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258753
+    m_Localized: "Gib ihm Blumen<br><color=#FFCD68>f\xFCr Honig.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258754
+    m_Localized: "S\xFC\xDF, nat\xFCrlich<br><color=#FFCD68>und wertvoll.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22198894413258755
+    m_Localized: Zwei Blumen,<br><color=#FFCD68>ein guter Preis.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005625004032
+    m_Localized: Nutze eine<br><color=#FFCD68>Angelrute.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364160
+    m_Localized: Ein Fisch<br><color=#FFCD68>mit Barteln.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364161
+    m_Localized: "Glitschig<br><color=#FFCD68>und gef\xE4hrlich.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364162
+    m_Localized: Mehr wert als<br><color=#FFCD68>ein guter Fisch.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22206005654364163
+    m_Localized: Das Ungeheuer<br><color=#FFCD68>aus dem See.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495503499264
+    m_Localized: Pflanze hier<br><color=#FFCD68>deine Samen.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859392
+    m_Localized: "S\xE4e sie aus<br><color=#FFCD68>f\xFCr Mais.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859393
+    m_Localized: "Futter f\xFCr<br><color=#FFCD68>das Huhn.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859394
+    m_Localized: "S\xE4en und<br><color=#FFCD68>Weizen ernten.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22356495532859395
+    m_Localized: "F\xFCr die Kuh<br><color=#FFCD68>oder die M\xFChle.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973822365696
+    m_Localized: Brate daraus<br><color=#FFCD68>ein Omelett.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531520
+    m_Localized: "F\xFCr Ei, Mais<br><color=#FFCD68>oder Fleisch.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531521
+    m_Localized: Zubereitet<br><color=#FFCD68>mit Ei.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531522
+    m_Localized: Hergestellt<br><color=#FFCD68>aus Mais.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22361973847531523
+    m_Localized: Hergestellt<br><color=#FFCD68>aus Milch.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661008080896
+    m_Localized: Zwei ergeben<br><color=#FFCD68>einen Bauplan.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441024
+    m_Localized: Mit Rohstoffen<br><color=#FFCD68>kombinieren.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441025
+    m_Localized: "Macht aus Milch<br><color=#FFCD68>K\xE4se.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441026
+    m_Localized: Gewinne Saatgut<br><color=#FFCD68>aus der Ernte.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441027
+    m_Localized: "S\xE4e sie aus<br><color=#FFCD68>f\xFCr Blumen.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441028
+    m_Localized: Angle damit<br><color=#FFCD68>im See.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441029
+    m_Localized: Schuppen in<br><color=#FFCD68>allen Farben.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441030
+    m_Localized: "Ein Fisch<br><color=#FFCD68>in R\xFCstung.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441031
+    m_Localized: Zwei ergeben<br><color=#FFCD68>Medizin.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22364661037441032
+    m_Localized: "Heilt K\xFChe<br><color=#FFCD68>und H\xFChner.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187571548160
+    m_Localized: "M\xFChle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908288
+    m_Localized: Mahlt jede Weizenkarte zu einem Sack Mehl.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908289
+    m_Localized: Mahlt Weizen<br><color=#FFCD68>zu Mehl.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908290
+    m_Localized: Mehl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908291
+    m_Localized: Backe Brot im Ofen oder lege Mehl auf einen Bauplan, um einen Ofen
+      zu bauen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908292
+    m_Localized: Im Ofen wird<br><color=#FFCD68>daraus Brot.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908293
+    m_Localized: Ofen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908294
+    m_Localized: Backt ein Brot pro Sack Mehl.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908295
+    m_Localized: Macht aus Mehl<br><color=#FFCD68>frisches Brot.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908296
+    m_Localized: Brot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908297
+    m_Localized: Ein goldbraunes Brot, frisch aus dem Ofen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22447187600908298
+    m_Localized: Frisch aus<br><color=#FFCD68>dem Ofen.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981013995520
+    m_Localized: "Hier w\xE4chst<br><color=#FFCD68>die Familie.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744256
+    m_Localized: Ein zartes<br><color=#FFCD68>Steak.</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744257
+    m_Localized: "Macht aus K\xFChen<br><color=#FFCD68>Fleisch.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744258
+    m_Localized: "Noch eine<br><color=#FFCD68>M\xFCnze wert.</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744259
+    m_Localized: Burger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744260
+    m_Localized: "Brate Fleisch in der K\xFCche f\xFCr einen Burger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22448981051744261
+    m_Localized: Mit Fleisch<br><color=#FFCD68>zubereitet.</color>
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
